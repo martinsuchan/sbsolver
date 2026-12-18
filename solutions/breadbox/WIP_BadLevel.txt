@@ -1,0 +1,4 @@
+# WIP_BadLevel: 53 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-23.txt, proven minimal by the archive
+# snakes: 1 = Snake03
+# archive colours: single snake
+RURRUULLLDDDRRUURUULLDDDDRRDDDRRRRDDDLLULLLDDDLLUUUUU

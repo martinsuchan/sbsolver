@@ -1,0 +1,3 @@
+# WIP_BadLevel: 53 moves, shortest, proven by bfs (4661867 states)
+# snakes: 1 = Snake03
+RURRUULLDLDDRRUURUULDLDDDRRDDDRRRDDDDLUULLLDDDLLUUUUU

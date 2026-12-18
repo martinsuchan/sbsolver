@@ -1,0 +1,4 @@
+# Start_04: 24 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-5.txt, proven minimal by the archive
+# snakes: 1 = Snake01
+# archive colours: single snake
+UULURURURRUULLLDLLUUURRR

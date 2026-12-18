@@ -1,0 +1,3 @@
+# TeleporterBox_01: 21 moves, shortest, proven by bfs (2893 states)
+# snakes: 1 = Snake01, 2 = Snake03
+1U2DLL1RURRRRULLLU2LL1U2LUU

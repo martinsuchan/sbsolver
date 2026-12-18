@@ -1,0 +1,3 @@
+# Double07: 43 moves, shortest, proven by bfs (56159 states)
+# snakes: 1 = Snake02, 2 = Snake03
+1UUR2L1ULL2U1L2UULLL1U2LLUL1ULUL2UU1L2R1UU2RRUR1RURRRD2URRR

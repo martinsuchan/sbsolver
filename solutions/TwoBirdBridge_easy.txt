@@ -1,0 +1,3 @@
+# TwoBirdBridge_easy: 29 moves, shortest, proven by bfs (97128 states)
+# snakes: 1 = Snake01, 2 = Snake02
+1RRR2UR1R2R1R2UR1DR2RR1U2RR1UUU2RRR1RRRR2UR

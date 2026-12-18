@@ -1,0 +1,4 @@
+# Adv_Food_02: 34 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-41.txt, proven minimal by the archive
+# snakes: 1 = Snake03, 2 = Snake02
+# archive colours: blue = 1, green = 2
+2LLLUU1R2L1RDLL2LDR1U2D1RRUR2L1D2L1RRR2L1ULLUUUU

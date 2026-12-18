@@ -1,0 +1,3 @@
+# Double05: 24 moves, shortest, proven by bfs (620 states)
+# snakes: 1 = Snake01, 2 = Snake03
+1R2R1ULU2DL1RUUR2LL1ULLL2LL1U2LUL1U

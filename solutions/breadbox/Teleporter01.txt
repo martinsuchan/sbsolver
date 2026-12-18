@@ -1,0 +1,4 @@
+# Teleporter01: 29 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-36.txt, proven minimal by the archive
+# snakes: 1 = Snake01, 2 = Snake02
+# archive colours: red = 1, green = 2
+1UU2URRULLURRRRRRUURRRR1UURRRR2RU

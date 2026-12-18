@@ -1,0 +1,4 @@
+# Food03_hard: 52 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-12.txt, proven minimal by the archive
+# snakes: 1 = Snake03
+# archive colours: single snake
+LLURRDDLDLUURURRDDRRULULUULLDLLLURRRUUUULLURRRRRRRRR

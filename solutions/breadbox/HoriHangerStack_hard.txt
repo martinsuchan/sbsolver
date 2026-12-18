@@ -1,0 +1,4 @@
+# HoriHangerStack_hard: 40 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-star4.txt, proven minimal by the archive
+# snakes: 1 = Snake01, 2 = Snake02
+# archive colours: red = 1, green = 2
+2UR1UL2R1UURR2ULURUURURRRRRULLL1UURULLLL2UUL1L2UU

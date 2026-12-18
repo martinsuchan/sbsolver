@@ -1,0 +1,4 @@
+# WIP_TrapHat: 63 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-star3.txt, archive marks it not proven minimal (?)
+# snakes: 1 = Snake01, 2 = Snake02, 3 = Snake03
+# archive colours: red = 1, blue = 3, green = 2
+3RR2U3UU1LD2R3R2U1L3URR2LL3D1D3LLLLLL1DRU3L2L1UU2L3L2L3L1LLLLLUURUURR2UL1ULU2L3UULU2LLLUL3U

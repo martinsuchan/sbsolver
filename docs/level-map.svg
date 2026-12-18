@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2174" height="1222" font-family="Segoe UI, Arial, sans-serif">
+<rect width="2174" height="1222" fill="#fbfaf7"/>
+<text x="20" y="32" font-size="20" font-weight="600">Snakebird level map: what unlocks what</text>
+<text x="20" y="54" font-size="13" fill="#444">Finishing a level unlocks the levels next to it (grey links). Tutorial is open from the start. The final level (dashed) opens once all six star levels are done.</text>
+<line x1="104.0" y1="706.0" x2="104.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="104.0" y1="588.0" x2="298.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="298.0" y1="588.0" x2="492.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="492.0" y1="588.0" x2="686.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="686.0" y1="588.0" x2="880.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="686.0" y1="588.0" x2="686.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="492.0" y1="706.0" x2="686.0" y2="706.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="492.0" y1="706.0" x2="492.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="686.0" y1="706.0" x2="686.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="686.0" y1="824.0" x2="880.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="686.0" y1="824.0" x2="686.0" y2="706.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="686.0" y1="942.0" x2="880.0" y2="942.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="686.0" y1="942.0" x2="686.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="824.0" x2="1074.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="588.0" x2="1074.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="588.0" x2="880.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1074.0" y1="588.0" x2="1074.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1074.0" y1="470.0" x2="1268.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1074.0" y1="470.0" x2="1074.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1074.0" y1="824.0" x2="1268.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="824.0" x2="1462.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="824.0" x2="1268.0" y2="706.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="942.0" x2="1074.0" y2="942.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="942.0" x2="880.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1074.0" y1="942.0" x2="1268.0" y2="942.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1074.0" y1="942.0" x2="1074.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="942.0" x2="1462.0" y2="942.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="942.0" x2="1268.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="1060.0" x2="880.0" y2="942.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="470.0" x2="1074.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="470.0" x2="880.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="686.0" y1="470.0" x2="880.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="686.0" y1="470.0" x2="686.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="470.0" x2="1462.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="470.0" x2="1268.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1462.0" y1="470.0" x2="1656.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1462.0" y1="470.0" x2="1462.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1656.0" y1="470.0" x2="1850.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1656.0" y1="470.0" x2="1656.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="352.0" x2="1462.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="352.0" x2="1268.0" y2="234.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1462.0" y1="352.0" x2="1656.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1462.0" y1="352.0" x2="1462.0" y2="234.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1656.0" y1="352.0" x2="1850.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="234.0" x2="1462.0" y2="234.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="234.0" x2="1268.0" y2="116.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1462.0" y1="824.0" x2="1656.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1462.0" y1="942.0" x2="1656.0" y2="942.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1462.0" y1="942.0" x2="1462.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1656.0" y1="942.0" x2="1656.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1656.0" y1="824.0" x2="1850.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1656.0" y1="824.0" x2="1656.0" y2="706.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1850.0" y1="824.0" x2="2044.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1850.0" y1="824.0" x2="1850.0" y2="706.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1850.0" y1="706.0" x2="1850.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1656.0" y1="706.0" x2="1850.0" y2="706.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1656.0" y1="706.0" x2="1656.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1656.0" y1="588.0" x2="1850.0" y2="588.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1656.0" y1="588.0" x2="1656.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1850.0" y1="588.0" x2="1850.0" y2="470.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1850.0" y1="470.0" x2="1850.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1850.0" y1="352.0" x2="2044.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1074.0" y1="352.0" x2="1268.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1074.0" y1="352.0" x2="1074.0" y2="234.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="352.0" x2="1074.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="352.0" x2="880.0" y2="234.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="686.0" y1="352.0" x2="880.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="880.0" y1="234.0" x2="1074.0" y2="234.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1074.0" y1="234.0" x2="1268.0" y2="234.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="492.0" y1="824.0" x2="686.0" y2="824.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="492.0" y1="824.0" x2="492.0" y2="706.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="492.0" y1="352.0" x2="686.0" y2="352.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="1268.0" y1="1060.0" x2="1268.0" y2="942.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<line x1="492.0" y1="824.0" x2="1268.0" y2="588.0" stroke="#e2685f" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>
+<line x1="492.0" y1="352.0" x2="1268.0" y2="588.0" stroke="#e2685f" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>
+<line x1="1268.0" y1="116.0" x2="1268.0" y2="588.0" stroke="#e2685f" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>
+<line x1="2044.0" y1="352.0" x2="1268.0" y2="588.0" stroke="#e2685f" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>
+<line x1="2044.0" y1="824.0" x2="1268.0" y2="588.0" stroke="#e2685f" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>
+<line x1="1268.0" y1="1060.0" x2="1268.0" y2="588.0" stroke="#e2685f" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>
+<rect x="20" y="660" width="168" height="92" rx="12" fill="#7cc36b" stroke="#222" stroke-width="3"/>
+<text x="30" y="686" font-size="20" font-weight="700">0</text>
+<text x="30" y="708" font-size="12">Tutorial</text>
+<text x="30" y="726" font-size="11" fill="#333">Island</text>
+<text x="30" y="743" font-size="11" font-weight="600" fill="#1b6e2a">29 moves, shortest</text>
+<text x="136" y="686" font-size="12" font-weight="700">START</text>
+<rect x="20" y="542" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="30" y="568" font-size="20" font-weight="700">1</text>
+<text x="30" y="590" font-size="12">Start_02</text>
+<text x="30" y="608" font-size="11" fill="#333">Island</text>
+<text x="30" y="625" font-size="11" font-weight="600" fill="#1b6e2a">16 moves, shortest</text>
+<rect x="214" y="542" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="224" y="568" font-size="20" font-weight="700">2</text>
+<text x="224" y="590" font-size="12">Start_01</text>
+<text x="224" y="608" font-size="11" fill="#333">Island</text>
+<text x="224" y="625" font-size="11" font-weight="600" fill="#1b6e2a">25 moves, shortest</text>
+<rect x="408" y="542" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="418" y="568" font-size="20" font-weight="700">3</text>
+<text x="418" y="590" font-size="12">Start_03</text>
+<text x="418" y="608" font-size="11" fill="#333">Island</text>
+<text x="418" y="625" font-size="11" font-weight="600" fill="#1b6e2a">27 moves, shortest</text>
+<rect x="602" y="542" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="612" y="568" font-size="20" font-weight="700">4</text>
+<text x="612" y="590" font-size="12">Start_05</text>
+<text x="612" y="608" font-size="11" fill="#333">Island</text>
+<text x="612" y="625" font-size="11" font-weight="600" fill="#1b6e2a">30 moves, shortest</text>
+<rect x="408" y="660" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="418" y="686" font-size="20" font-weight="700">5</text>
+<text x="418" y="708" font-size="12">Start_04</text>
+<text x="418" y="726" font-size="11" fill="#333">Island</text>
+<text x="418" y="743" font-size="11" font-weight="600" fill="#1b6e2a">24 moves, shortest</text>
+<rect x="602" y="660" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="612" y="686" font-size="20" font-weight="700">6</text>
+<text x="612" y="708" font-size="12">Start_06</text>
+<text x="612" y="726" font-size="11" fill="#333">Island</text>
+<text x="612" y="743" font-size="11" font-weight="600" fill="#1b6e2a">36 moves, shortest</text>
+<rect x="602" y="778" width="168" height="92" rx="12" fill="#5d9be0" stroke="#555" stroke-width="1.5"/>
+<text x="612" y="804" font-size="20" font-weight="700">7</text>
+<text x="612" y="826" font-size="12">Double07</text>
+<text x="612" y="844" font-size="11" fill="#333">Ocean</text>
+<text x="612" y="861" font-size="11" font-weight="600" fill="#1b6e2a">43 moves, shortest</text>
+<rect x="602" y="896" width="168" height="92" rx="12" fill="#5d9be0" stroke="#555" stroke-width="1.5"/>
+<text x="612" y="922" font-size="20" font-weight="700">8</text>
+<text x="612" y="944" font-size="12">TwoBirdBridge_easy</text>
+<text x="612" y="962" font-size="11" fill="#333">Ocean</text>
+<text x="612" y="979" font-size="11" font-weight="600" fill="#1b6e2a">29 moves, shortest</text>
+<rect x="796" y="778" width="168" height="92" rx="12" fill="#5d9be0" stroke="#555" stroke-width="1.5"/>
+<text x="806" y="804" font-size="20" font-weight="700">9</text>
+<text x="806" y="826" font-size="12">Double02</text>
+<text x="806" y="844" font-size="11" fill="#333">Ocean</text>
+<text x="806" y="861" font-size="11" font-weight="600" fill="#1b6e2a">37 moves, shortest</text>
+<rect x="796" y="542" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="806" y="568" font-size="20" font-weight="700">10</text>
+<text x="806" y="590" font-size="12">Food01_hard</text>
+<text x="806" y="608" font-size="11" fill="#333">Island</text>
+<text x="806" y="625" font-size="11" font-weight="600" fill="#1b6e2a">33 moves, shortest</text>
+<rect x="990" y="542" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="1000" y="568" font-size="20" font-weight="700">11</text>
+<text x="1000" y="590" font-size="12">Food02_hard</text>
+<text x="1000" y="608" font-size="11" fill="#333">Island</text>
+<text x="1000" y="625" font-size="11" font-weight="600" fill="#1b6e2a">35 moves, shortest</text>
+<rect x="990" y="424" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="1000" y="450" font-size="20" font-weight="700">12</text>
+<text x="1000" y="472" font-size="12">Food03_hard</text>
+<text x="1000" y="490" font-size="11" fill="#333">Island</text>
+<text x="1000" y="507" font-size="11" font-weight="600" fill="#1b6e2a">52 moves, shortest</text>
+<rect x="990" y="778" width="168" height="92" rx="12" fill="#5d9be0" stroke="#555" stroke-width="1.5"/>
+<text x="1000" y="804" font-size="20" font-weight="700">13</text>
+<text x="1000" y="826" font-size="12">Double03</text>
+<text x="1000" y="844" font-size="11" fill="#333">Ocean</text>
+<text x="1000" y="861" font-size="11" font-weight="600" fill="#1b6e2a">44 moves, shortest</text>
+<rect x="1184" y="778" width="168" height="92" rx="12" fill="#5d9be0" stroke="#555" stroke-width="1.5"/>
+<text x="1194" y="804" font-size="20" font-weight="700">14</text>
+<text x="1194" y="826" font-size="12">Double05</text>
+<text x="1194" y="844" font-size="11" fill="#333">Ocean</text>
+<text x="1194" y="861" font-size="11" font-weight="600" fill="#1b6e2a">24 moves, shortest</text>
+<rect x="796" y="896" width="168" height="92" rx="12" fill="#5d9be0" stroke="#555" stroke-width="1.5"/>
+<text x="806" y="922" font-size="20" font-weight="700">15</text>
+<text x="806" y="944" font-size="12">Double01</text>
+<text x="806" y="962" font-size="11" fill="#333">Ocean</text>
+<text x="806" y="979" font-size="11" font-weight="600" fill="#1b6e2a">34 moves, shortest</text>
+<rect x="990" y="896" width="168" height="92" rx="12" fill="#5d9be0" stroke="#555" stroke-width="1.5"/>
+<text x="1000" y="922" font-size="20" font-weight="700">16</text>
+<text x="1000" y="944" font-size="12">Triple01</text>
+<text x="1000" y="962" font-size="11" fill="#333">Ocean</text>
+<text x="1000" y="979" font-size="11" font-weight="600" fill="#1b6e2a">65 moves, shortest</text>
+<rect x="1184" y="896" width="168" height="92" rx="12" fill="#5d9be0" stroke="#555" stroke-width="1.5"/>
+<text x="1194" y="922" font-size="20" font-weight="700">17</text>
+<text x="1194" y="944" font-size="12">Double04</text>
+<text x="1194" y="962" font-size="11" fill="#333">Ocean</text>
+<text x="1194" y="979" font-size="11" font-weight="600" fill="#1b6e2a">68 moves, shortest</text>
+<rect x="1184" y="660" width="168" height="92" rx="12" fill="#5d9be0" stroke="#555" stroke-width="1.5"/>
+<text x="1194" y="686" font-size="20" font-weight="700">18</text>
+<text x="1194" y="708" font-size="12">Double06</text>
+<text x="1194" y="726" font-size="11" fill="#333">Ocean</text>
+<text x="1194" y="743" font-size="11" font-weight="600" fill="#1b6e2a">35 moves, shortest</text>
+<rect x="796" y="1014" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="806" y="1040" font-size="20" font-weight="700">19</text>
+<text x="806" y="1062" font-size="12">Food07_hard</text>
+<text x="806" y="1080" font-size="11" fill="#333">Island</text>
+<text x="806" y="1097" font-size="11" font-weight="600" fill="#1b6e2a">47 moves, shortest</text>
+<rect x="796" y="424" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="806" y="450" font-size="20" font-weight="700">20</text>
+<text x="806" y="472" font-size="12">Food06_hard_double</text>
+<text x="806" y="490" font-size="11" fill="#333">Island</text>
+<text x="806" y="507" font-size="11" font-weight="600" fill="#1b6e2a">50 moves, shortest</text>
+<rect x="602" y="424" width="168" height="92" rx="12" fill="#7cc36b" stroke="#555" stroke-width="1.5"/>
+<text x="612" y="450" font-size="20" font-weight="700">21</text>
+<text x="612" y="472" font-size="12">Food05_hard_modded</text>
+<text x="612" y="490" font-size="11" fill="#333">Island</text>
+<text x="612" y="507" font-size="11" font-weight="600" fill="#1b6e2a">39 moves, shortest</text>
+<rect x="1184" y="424" width="168" height="92" rx="12" fill="#c8a27a" stroke="#555" stroke-width="1.5"/>
+<text x="1194" y="450" font-size="20" font-weight="700">22</text>
+<text x="1194" y="472" font-size="12">WIP_BoxEasy01</text>
+<text x="1194" y="490" font-size="11" fill="#333">Ruin</text>
+<text x="1194" y="507" font-size="11" font-weight="600" fill="#1b6e2a">45 moves, shortest</text>
+<rect x="1378" y="424" width="168" height="92" rx="12" fill="#c8a27a" stroke="#555" stroke-width="1.5"/>
+<text x="1388" y="450" font-size="20" font-weight="700">23</text>
+<text x="1388" y="472" font-size="12">WIP_BadLevel</text>
+<text x="1388" y="490" font-size="11" fill="#333">Ruin</text>
+<text x="1388" y="507" font-size="11" font-weight="600" fill="#1b6e2a">53 moves, shortest</text>
+<rect x="1572" y="424" width="168" height="92" rx="12" fill="#c8a27a" stroke="#555" stroke-width="1.5"/>
+<text x="1582" y="450" font-size="20" font-weight="700">24</text>
+<text x="1582" y="472" font-size="12">WIP_Box01</text>
+<text x="1582" y="490" font-size="11" fill="#333">Ruin</text>
+<text x="1582" y="507" font-size="11" font-weight="600" fill="#1b6e2a">26 moves, shortest</text>
+<rect x="1184" y="306" width="168" height="92" rx="12" fill="#c8a27a" stroke="#555" stroke-width="1.5"/>
+<text x="1194" y="332" font-size="20" font-weight="700">25</text>
+<text x="1194" y="354" font-size="12">WIP_Box02</text>
+<text x="1194" y="372" font-size="11" fill="#333">Ruin</text>
+<text x="1194" y="389" font-size="11" font-weight="600" fill="#1b6e2a">35 moves, shortest</text>
+<rect x="1378" y="306" width="168" height="92" rx="12" fill="#c8a27a" stroke="#555" stroke-width="1.5"/>
+<text x="1388" y="332" font-size="20" font-weight="700">26</text>
+<text x="1388" y="354" font-size="12">WIP_DoubleBoxes02</text>
+<text x="1388" y="372" font-size="11" fill="#333">Ruin</text>
+<text x="1388" y="389" font-size="11" font-weight="600" fill="#1b6e2a">35 moves, shortest</text>
+<rect x="1572" y="306" width="168" height="92" rx="12" fill="#c8a27a" stroke="#555" stroke-width="1.5"/>
+<text x="1582" y="332" font-size="20" font-weight="700">27</text>
+<text x="1582" y="354" font-size="12">WIP_DoubleBoxes01</text>
+<text x="1582" y="372" font-size="11" fill="#333">Ruin</text>
+<text x="1582" y="389" font-size="11" font-weight="600" fill="#1b6e2a">49 moves, shortest</text>
+<rect x="1184" y="188" width="168" height="92" rx="12" fill="#c8a27a" stroke="#555" stroke-width="1.5"/>
+<text x="1194" y="214" font-size="20" font-weight="700">28</text>
+<text x="1194" y="236" font-size="12">BoxTrap01</text>
+<text x="1194" y="254" font-size="11" fill="#333">Ruin</text>
+<text x="1194" y="271" font-size="11" font-weight="600" fill="#1b6e2a">49 moves, shortest</text>
+<rect x="1378" y="188" width="168" height="92" rx="12" fill="#c8a27a" stroke="#555" stroke-width="1.5"/>
+<text x="1388" y="214" font-size="20" font-weight="700">29</text>
+<text x="1388" y="236" font-size="12">BoxStacking01_easy</text>
+<text x="1388" y="254" font-size="11" fill="#333">Ruin</text>
+<text x="1388" y="271" font-size="11" font-weight="600" fill="#1b6e2a">45 moves, shortest</text>
+<rect x="1378" y="778" width="168" height="92" rx="12" fill="#e6c55a" stroke="#555" stroke-width="1.5"/>
+<text x="1388" y="804" font-size="20" font-weight="700">30</text>
+<text x="1388" y="826" font-size="12">Wip_TeleporterTutorial01</text>
+<text x="1388" y="844" font-size="11" fill="#333">Temple</text>
+<text x="1388" y="861" font-size="11" font-weight="600" fill="#1b6e2a">15 moves, shortest</text>
+<rect x="1378" y="896" width="168" height="92" rx="12" fill="#e6c55a" stroke="#555" stroke-width="1.5"/>
+<text x="1388" y="922" font-size="20" font-weight="700">31</text>
+<text x="1388" y="944" font-size="12">Wip_TeleporterTutorial02</text>
+<text x="1388" y="962" font-size="11" fill="#333">Temple</text>
+<text x="1388" y="979" font-size="11" font-weight="600" fill="#1b6e2a">8 moves, shortest</text>
+<rect x="1572" y="896" width="168" height="92" rx="12" fill="#e6c55a" stroke="#555" stroke-width="1.5"/>
+<text x="1582" y="922" font-size="20" font-weight="700">32</text>
+<text x="1582" y="944" font-size="12">TeleporterBox_01</text>
+<text x="1582" y="962" font-size="11" fill="#333">Temple</text>
+<text x="1582" y="979" font-size="11" font-weight="600" fill="#1b6e2a">21 moves, shortest</text>
+<rect x="1572" y="778" width="168" height="92" rx="12" fill="#e6c55a" stroke="#555" stroke-width="1.5"/>
+<text x="1582" y="804" font-size="20" font-weight="700">33</text>
+<text x="1582" y="826" font-size="12">Teleporter01_food</text>
+<text x="1582" y="844" font-size="11" fill="#333">Temple</text>
+<text x="1582" y="861" font-size="11" font-weight="600" fill="#1b6e2a">42 moves, shortest</text>
+<rect x="1766" y="778" width="168" height="92" rx="12" fill="#e6c55a" stroke="#555" stroke-width="1.5"/>
+<text x="1776" y="804" font-size="20" font-weight="700">34</text>
+<text x="1776" y="826" font-size="12">TeleporterBox_02</text>
+<text x="1776" y="844" font-size="11" fill="#333">Temple</text>
+<text x="1776" y="861" font-size="11" font-weight="600" fill="#1b6e2a">17 moves, shortest</text>
+<rect x="1766" y="660" width="168" height="92" rx="12" fill="#e6c55a" stroke="#555" stroke-width="1.5"/>
+<text x="1776" y="686" font-size="20" font-weight="700">35</text>
+<text x="1776" y="708" font-size="12">Teleporter04_Food_hard</text>
+<text x="1776" y="726" font-size="11" fill="#333">Temple</text>
+<text x="1776" y="743" font-size="11" font-weight="600" fill="#1b6e2a">29 moves, shortest</text>
+<rect x="1572" y="660" width="168" height="92" rx="12" fill="#e6c55a" stroke="#555" stroke-width="1.5"/>
+<text x="1582" y="686" font-size="20" font-weight="700">36</text>
+<text x="1582" y="708" font-size="12">Teleporter01</text>
+<text x="1582" y="726" font-size="11" fill="#333">Temple</text>
+<text x="1582" y="743" font-size="11" font-weight="600" fill="#1b6e2a">29 moves, shortest</text>
+<rect x="1572" y="542" width="168" height="92" rx="12" fill="#e6c55a" stroke="#555" stroke-width="1.5"/>
+<text x="1582" y="568" font-size="20" font-weight="700">37</text>
+<text x="1582" y="590" font-size="12">WIP_Teleport03_easy</text>
+<text x="1582" y="608" font-size="11" fill="#333">Temple</text>
+<text x="1582" y="625" font-size="11" font-weight="600" fill="#1b6e2a">16 moves, shortest</text>
+<rect x="1766" y="542" width="168" height="92" rx="12" fill="#e6c55a" stroke="#555" stroke-width="1.5"/>
+<text x="1776" y="568" font-size="20" font-weight="700">38</text>
+<text x="1776" y="590" font-size="12">WIP_teleport02</text>
+<text x="1776" y="608" font-size="11" fill="#333">Temple</text>
+<text x="1776" y="625" font-size="11" font-weight="600" fill="#1b6e2a">28 moves, shortest</text>
+<rect x="1766" y="424" width="168" height="92" rx="12" fill="#c8a27a" stroke="#555" stroke-width="1.5"/>
+<text x="1776" y="450" font-size="20" font-weight="700">39</text>
+<text x="1776" y="472" font-size="12">WIP_Box03</text>
+<text x="1776" y="490" font-size="11" fill="#333">Ruin</text>
+<text x="1776" y="507" font-size="11" font-weight="600" fill="#1b6e2a">53 moves, shortest</text>
+<rect x="1766" y="306" width="168" height="92" rx="12" fill="#c8a27a" stroke="#555" stroke-width="1.5"/>
+<text x="1776" y="332" font-size="20" font-weight="700">40</text>
+<text x="1776" y="354" font-size="12">WIP_TowerBoxes01_hard</text>
+<text x="1776" y="372" font-size="11" fill="#333">Ruin</text>
+<text x="1776" y="389" font-size="11" font-weight="600" fill="#1b6e2a">49 moves, shortest</text>
+<rect x="990" y="306" width="168" height="92" rx="12" fill="#9fd3ee" stroke="#555" stroke-width="1.5"/>
+<text x="1000" y="332" font-size="20" font-weight="700">41</text>
+<text x="1000" y="354" font-size="12">Adv_Food_02</text>
+<text x="1000" y="372" font-size="11" fill="#333">Winter</text>
+<text x="1000" y="389" font-size="11" font-weight="600" fill="#1b6e2a">34 moves, shortest</text>
+<rect x="796" y="306" width="168" height="92" rx="12" fill="#9fd3ee" stroke="#555" stroke-width="1.5"/>
+<text x="806" y="332" font-size="20" font-weight="700">42</text>
+<text x="806" y="354" font-size="12">Adv_Food_01</text>
+<text x="806" y="372" font-size="11" fill="#333">Winter</text>
+<text x="806" y="389" font-size="11" font-weight="600" fill="#1b6e2a">42 moves, shortest</text>
+<rect x="602" y="306" width="168" height="92" rx="12" fill="#9fd3ee" stroke="#555" stroke-width="1.5"/>
+<text x="612" y="332" font-size="20" font-weight="700">43</text>
+<text x="612" y="354" font-size="12">Adv_Food_Trap</text>
+<text x="612" y="372" font-size="11" fill="#333">Winter</text>
+<text x="612" y="389" font-size="11" font-weight="600" fill="#1b6e2a">36 moves, shortest</text>
+<rect x="796" y="188" width="168" height="92" rx="12" fill="#9fd3ee" stroke="#555" stroke-width="1.5"/>
+<text x="806" y="214" font-size="20" font-weight="700">44</text>
+<text x="806" y="236" font-size="12">Adv_Food_Teleporters</text>
+<text x="806" y="254" font-size="11" fill="#333">Winter</text>
+<text x="806" y="271" font-size="11" font-weight="600" fill="#1b6e2a">36 moves, shortest</text>
+<rect x="990" y="188" width="168" height="92" rx="12" fill="#9fd3ee" stroke="#555" stroke-width="1.5"/>
+<text x="1000" y="214" font-size="20" font-weight="700">45</text>
+<text x="1000" y="236" font-size="12">Adv_Food_Boxes</text>
+<text x="1000" y="254" font-size="11" fill="#333">Winter</text>
+<text x="1000" y="271" font-size="11" font-weight="600" fill="#1b6e2a">77 moves, shortest</text>
+<rect x="1184" y="542" width="168" height="92" rx="12" fill="#e2685f" stroke="#e2685f" stroke-width="3"/>
+<text x="1194" y="568" font-size="20" font-weight="700">FINAL (52)</text>
+<text x="1194" y="590" font-size="12">FinalLevel</text>
+<text x="1194" y="608" font-size="11" fill="#333">Final level</text>
+<text x="1194" y="625" font-size="11" font-weight="600" fill="#1b6e2a">79 moves, shortest</text>
+<rect x="408" y="778" width="168" height="92" rx="12" fill="#a487d8" stroke="#555" stroke-width="1.5"/>
+<text x="418" y="804" font-size="20" font-weight="700">★ 57</text>
+<text x="418" y="826" font-size="12">WIP_Hook_hard</text>
+<text x="418" y="844" font-size="11" fill="#333">Space</text>
+<text x="418" y="861" font-size="11" font-weight="600" fill="#a01010">unsolved (known: 84)</text>
+<rect x="408" y="306" width="168" height="92" rx="12" fill="#a487d8" stroke="#555" stroke-width="1.5"/>
+<text x="418" y="332" font-size="20" font-weight="700">★ 58</text>
+<text x="418" y="354" font-size="12">Food04_hard</text>
+<text x="418" y="372" font-size="11" fill="#333">Space</text>
+<text x="418" y="389" font-size="11" font-weight="600" fill="#1b6e2a">60 moves, shortest</text>
+<rect x="1184" y="70" width="168" height="92" rx="12" fill="#a487d8" stroke="#555" stroke-width="1.5"/>
+<text x="1194" y="96" font-size="20" font-weight="700">★ 59</text>
+<text x="1194" y="118" font-size="12">WIP_TrapHat</text>
+<text x="1194" y="136" font-size="11" fill="#333">Space</text>
+<text x="1194" y="153" font-size="11" font-weight="600" fill="#1b6e2a">63 moves, shortest</text>
+<rect x="1960" y="306" width="168" height="92" rx="12" fill="#a487d8" stroke="#555" stroke-width="1.5"/>
+<text x="1970" y="332" font-size="20" font-weight="700">★ 60</text>
+<text x="1970" y="354" font-size="12">HoriHangerStack_hard</text>
+<text x="1970" y="372" font-size="11" fill="#333">Space</text>
+<text x="1970" y="389" font-size="11" font-weight="600" fill="#1b6e2a">40 moves, shortest</text>
+<rect x="1960" y="778" width="168" height="92" rx="12" fill="#a487d8" stroke="#555" stroke-width="1.5"/>
+<text x="1970" y="804" font-size="20" font-weight="700">★ 61</text>
+<text x="1970" y="826" font-size="12">Teleporter02_Hard</text>
+<text x="1970" y="844" font-size="11" fill="#333">Space</text>
+<text x="1970" y="861" font-size="11" font-weight="600" fill="#1b6e2a">69 moves, shortest</text>
+<rect x="1184" y="1014" width="168" height="92" rx="12" fill="#a487d8" stroke="#555" stroke-width="1.5"/>
+<text x="1194" y="1040" font-size="20" font-weight="700">★ 62</text>
+<text x="1194" y="1062" font-size="12">WIP_Elevator_hard</text>
+<text x="1194" y="1080" font-size="11" fill="#333">Space</text>
+<text x="1194" y="1097" font-size="11" font-weight="600" fill="#a01010">unsolved (known: 90)</text>
+<rect x="20" y="1182" width="18" height="18" rx="4" fill="#7cc36b" stroke="#555"/>
+<text x="44" y="1196" font-size="13">Island levels</text>
+<rect x="170" y="1182" width="18" height="18" rx="4" fill="#9fd3ee" stroke="#555"/>
+<text x="194" y="1196" font-size="13">Winter levels</text>
+<rect x="320" y="1182" width="18" height="18" rx="4" fill="#c8a27a" stroke="#555"/>
+<text x="344" y="1196" font-size="13">Ruin levels</text>
+<rect x="470" y="1182" width="18" height="18" rx="4" fill="#5d9be0" stroke="#555"/>
+<text x="494" y="1196" font-size="13">Ocean levels</text>
+<rect x="620" y="1182" width="18" height="18" rx="4" fill="#e6c55a" stroke="#555"/>
+<text x="644" y="1196" font-size="13">Temple levels</text>
+<rect x="770" y="1182" width="18" height="18" rx="4" fill="#a487d8" stroke="#555"/>
+<text x="794" y="1196" font-size="13">Space levels</text>
+<rect x="920" y="1182" width="18" height="18" rx="4" fill="#e2685f" stroke="#555"/>
+<text x="944" y="1196" font-size="13">Final level</text>
+</svg>

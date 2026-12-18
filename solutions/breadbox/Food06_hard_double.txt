@@ -1,0 +1,4 @@
+# Food06_hard_double: 50 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-20.txt, proven minimal by the archive
+# snakes: 1 = Snake02, 2 = Snake03
+# archive colours: blue = 2, green = 1
+1R2RRU1RRRRDDLL2RURRRRRULDLLLLLDRR1UULL2RUULL1LLL2ULL1U2LLLL

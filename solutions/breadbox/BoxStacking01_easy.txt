@@ -1,0 +1,4 @@
+# BoxStacking01_easy: 45 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-29.txt, proven minimal by the archive
+# snakes: 1 = Snake01, 2 = Snake03
+# archive colours: red = 1, blue = 2
+2LDLUU1LLLDR2RDL1RUUR2ULUULL1R2U1UURUURU2RUR1UR2R1UU2U1RUUL

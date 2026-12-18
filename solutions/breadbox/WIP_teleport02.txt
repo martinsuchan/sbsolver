@@ -1,0 +1,4 @@
+# WIP_teleport02: 28 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-38.txt, proven minimal by the archive
+# snakes: 1 = Snake01, 2 = Snake02
+# archive colours: red = 1, green = 2
+2LLLL1ULL2ULL1UUURRUUUR2UU1RD2RRUUR

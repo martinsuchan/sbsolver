@@ -1,0 +1,3 @@
+# WIP_TowerBoxes01_hard: 49 moves, shortest, proven by bfs (33199635 states)
+# snakes: 1 = Snake02, 2 = Snake03
+1U2ULLLLULUR1URRUU2R1UL2R1URRULL2UU1LUUUR2ULLU1R2U1R2RU1D2RRRRRRR

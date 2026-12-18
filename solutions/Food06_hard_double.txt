@@ -1,0 +1,3 @@
+# Food06_hard_double: 50 moves, shortest, proven by bfs (9659 states)
+# snakes: 1 = Snake02, 2 = Snake03
+1R2RRU1RRRRDDLL2RURRRRURDLLLLLLDRR1UULL2RUUL1L2UL1LL2LL1U2LLLL

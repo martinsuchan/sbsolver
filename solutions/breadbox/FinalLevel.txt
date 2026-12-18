@@ -1,0 +1,4 @@
+# FinalLevel: 79 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-final.txt, proven minimal by the archive
+# snakes: 1 = Snake02, 2 = Snake01, 3 = Snake03
+# archive colours: red = 2, blue = 3, green = 1
+1RURR2U1UU2LUR1LL2D3U2LL3RR1UR2U3R1UL2R1L2RUL3RU1L3RURURRRURURDLLL1U3L2LU3UL1R3U1RR2R3RR2URR3R2R3R2RRRU3R1RR3U2R1RR2R1R

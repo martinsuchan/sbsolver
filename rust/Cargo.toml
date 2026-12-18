@@ -1,0 +1,27 @@
+[package]
+name = "sbsolve"
+version = "0.1.0"
+edition = "2024"
+description = "Snakebird level solver: faithful port of the game's grid rules plus search"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hashbrown = "0.15"
+rustc-hash = "2"
+miniz_oxide = "0.9"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_System_ProcessStatus", "Win32_System_SystemInformation", "Win32_System_Threading"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[profile.dev]
+opt-level = 1
+
+[profile.test]
+opt-level = 2
