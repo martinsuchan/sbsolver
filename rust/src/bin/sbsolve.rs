@@ -1,5 +1,6 @@
 //! `sbsolve`: command-line front end. Run without arguments for help.
 
+use sbsolve::compact;
 use sbsolve::level::Level;
 use sbsolve::moves;
 use sbsolve::physics::{Sim, render};
@@ -28,7 +29,15 @@ Levels are named by scene (levels/<name>.json), case-insensitive. Moves: U D L R
 a digit 1-9 selects the snake (see moves.rs).
 
 solve options:
-  --method bfs|greedy|both   bfs      bfs proves the shortest; greedy finds one fast
+  --method M                 auto     compact = BFS for big levels, 5 to 10 times less
+                                        memory; no fruit, no portals (docs/013)
+                                      bfs     = the reference BFS, takes every level
+                                      auto    = compact if it can take the level, else bfs
+                                      greedy  = finds a solution fast, proves nothing
+                                      both    = greedy, then auto
+  --bound auto|off|N         auto     compact: a solution of N moves is known, so skip
+                                      states that cannot win within N; auto takes the
+                                      shortest one in solutions/ that replays to a win
   --memory auto|max|off|GB   auto     run until memory runs out (docs/007):
                                       auto = PC in use: budget 3/4 of the RAM free at
                                         start, leave max(4 GB, 15 % RAM) free
@@ -42,8 +51,8 @@ solve options:
   --progress N               1        progress line every N seconds (10 with --all
                                       or --levels-list); 0 silences
   --quiet                             no progress lines
-  -v                                  BFS: also one line per completed depth
-  --no-merge                 merging  keep interchangeable snakes and identical boxes
+  -v                                  bfs, compact: also one line per completed depth
+  --no-merge                 merging  bfs: keep interchangeable snakes and identical boxes
                                       apart (docs/010); same answers, more states
   --no-record                         do not write docs/results.* and solutions/
   (old names still accepted: --max-states, --max-seconds; --record is the default)
@@ -198,11 +207,16 @@ fn solve(root: &Path, args: &[String]) -> Result<bool, String> {
     } else {
         (vec![which.clone()], false)
     };
-    let method = opt(args, "--method").unwrap_or("bfs");
+    let method = opt(args, "--method").unwrap_or("auto");
     let methods: Vec<&str> = match method {
-        "both" => vec!["greedy", "bfs"],
-        "bfs" | "greedy" => vec![method],
+        "both" => vec!["greedy", "auto"],
+        "auto" | "compact" | "bfs" | "greedy" => vec![method],
         m => return Err(format!("unknown method {m}")),
+    };
+    let bound = match opt(args, "--bound") {
+        None | Some("auto") => None,
+        Some("off") => Some(None),
+        Some(_) => Some(number(args, &["--bound"])?),
     };
 
     let mut limits = Limits::default();
@@ -234,10 +248,18 @@ fn solve(root: &Path, args: &[String]) -> Result<bool, String> {
     for name in &names {
         let lv = sbsolve::load_level(root, name)?;
         limits.progress_prefix = if batch { format!("{:width$}", lv.name) } else { String::new() };
+        limits.bound = bound.unwrap_or_else(|| results::known_length(root, &lv));
         for m in &methods {
-            let res = match *m {
-                "bfs" => search::bfs(&lv, &limits)?,
-                _ => search::greedy(&lv, &limits)?,
+            let can = compact::supports(&lv);
+            let res = match (*m, &can) {
+                ("greedy", _) => search::greedy(&lv, &limits)?,
+                ("auto", Ok(())) if limits.merge => compact::solve(&lv, &limits)?,
+                ("auto" | "bfs", _) => search::bfs(&lv, &limits)?,
+                (_, Err(why)) if batch => {
+                    println!("{:26} skipped: {why}", lv.name);
+                    continue;
+                }
+                _ => compact::solve(&lv, &limits)?,
             };
             report(&lv, &res);
             if record {
@@ -272,7 +294,7 @@ fn report(lv: &Level, r: &SearchResult) {
         None => format!("not solved: {}", r.stopped.clone().unwrap_or_default()),
     };
     println!(
-        "{:26} {:6} {:>13} states {:>8.2} s {:>7.0} MB {:>5.1} B/state  {}{}",
+        "{:26} {:7} {:>13} states {:>8.2} s {:>7.0} MB {:>5.1} B/state  {}{}",
         lv.name,
         r.method,
         memory::group(r.states),

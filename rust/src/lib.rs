@@ -1,7 +1,8 @@
 //! Snakebird solver: the game's grid rules (`physics`), level loading (`level`),
-//! state encoding (`key`), solution notation (`moves`), searches (`search`) and
-//! the results record (`results`).
+//! state encoding (`key`), solution notation (`moves`), searches (`search`, and
+//! `compact` for the big levels) and the results record (`results`).
 
+pub mod compact;
 pub mod key;
 pub mod level;
 pub mod memory;

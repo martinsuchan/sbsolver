@@ -180,10 +180,35 @@ pub fn read_solution(path: &Path) -> Result<String, String> {
     Ok(text.lines().filter(|l| !l.trim_start().starts_with('#')).collect::<Vec<_>>().join(""))
 }
 
+/// Length of the shortest saved solution of a level, ours or a reference, that
+/// replays to a win.
+pub fn known_length(root: &Path, lv: &Level) -> Option<u32> {
+    let file = format!("{}.txt", lv.name);
+    let dirs = std::iter::once("").chain(REFERENCES.iter().map(|r| r.1));
+    dirs.filter_map(|dir| {
+        let moves = moves::parse(&read_solution(&root.join("solutions").join(dir).join(&file)).ok()?).ok()?;
+        moves::replay(lv, &moves).ok().filter(|r| r.won).map(|_| moves.len() as u32)
+    })
+    .min()
+}
+
+/// Whether the result comes from a breadth-first search, so that it can prove things.
+fn breadth_first(res: &SearchResult) -> bool {
+    matches!(res.method, "bfs" | "compact")
+}
+
+/// How a result was found, for solution files and the status column.
+fn method(res: &SearchResult) -> String {
+    match res.bound {
+        Some(b) => format!("{}, bound {b}", res.method),
+        None => res.method.to_string(),
+    }
+}
+
 /// The lower bound a BFS result proves: a stopped BFS expanded every layer
 /// before `depth` without a win, so every solution has more than `depth` moves.
 pub fn bfs_bound(res: &SearchResult) -> Option<u64> {
-    if res.method != "bfs" {
+    if !breadth_first(res) {
         return None;
     }
     match &res.solution {
@@ -222,9 +247,9 @@ pub fn record(root: &Path, lv: &Level, res: &SearchResult) -> Result<String, Str
         if improves || newly_proven {
             row.our = len.to_string();
             let note = if res.proven {
-                format!("shortest, proven by {} ({} states)", res.method, res.states)
+                format!("shortest, proven by {} ({} states)", method(res), res.states)
             } else {
-                format!("shortest known, not proven ({}, {} states)", res.method, res.states)
+                format!("shortest known, not proven ({}, {} states)", method(res), res.states)
             };
             std::fs::write(sol_dir.join(format!("{}.txt", lv.name)), solution_text(lv, sol, &note)).map_err(|e| e.to_string())?;
             changes.push(format!("our = {len}"));
@@ -233,7 +258,7 @@ pub fn record(root: &Path, lv: &Level, res: &SearchResult) -> Result<String, Str
             row.proven = "yes".into();
             row.bfs_states = res.states.to_string();
             row.bfs_seconds = secs(res.seconds);
-            row.status = "proven shortest".into();
+            row.status = if res.method == "bfs" { "proven shortest".into() } else { format!("proven shortest ({})", method(res)) };
         } else if row.proven != "yes" {
             row.proven = "no".into();
             row.status = "solved, not proven".into();
@@ -244,7 +269,7 @@ pub fn record(root: &Path, lv: &Level, res: &SearchResult) -> Result<String, Str
         row.bfs_seconds = secs(res.seconds);
         row.status = "no solution (whole state space searched)".into();
         changes.push("no solution".into());
-    } else if res.method == "bfs" && row.proven != "yes" {
+    } else if breadth_first(res) && row.proven != "yes" {
         // A stopped BFS: keep the furthest run's figures.
         if new_bound.is_some() || row.bfs_states.is_empty() {
             row.bfs_states = res.states.to_string();
@@ -253,7 +278,7 @@ pub fn record(root: &Path, lv: &Level, res: &SearchResult) -> Result<String, Str
         let stopped = res.stopped.clone().unwrap_or_default();
         let solved = if row.our.is_empty() { "unsolved" } else { "solved, not proven" };
         if new_bound.is_some() || !row.status.contains("depth") {
-            row.status = format!("{solved}: bfs {stopped} at depth {} after {} states", res.depth, res.states);
+            row.status = format!("{solved}: {} {stopped} at depth {} after {} states", res.method, res.depth, res.states);
         }
         if row.our.is_empty() {
             changes.push("unsolved".into());

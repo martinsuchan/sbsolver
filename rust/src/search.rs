@@ -1,5 +1,6 @@
 //! Searches over the move graph: breadth-first (proves the shortest solution)
-//! and greedy best-first (finds some solution quickly).
+//! and greedy best-first (finds some solution quickly). This breadth-first search
+//! takes every level and is the reference for the one in `compact`.
 //!
 //! States live in a `Store`: fixed-length keys in one arena, a parent link and
 //! the move that led there, and a hash table of indices into the arena.
@@ -40,6 +41,39 @@ pub struct Limits {
     /// Store states that differ only by swapped snakes or identical boxes once
     /// (docs/010). Changes no answer.
     pub merge: bool,
+    /// The level is known to have a solution of this length. The compact search then
+    /// drops states that cannot win within it; the other searches ignore it.
+    pub bound: Option<u32>,
+    /// First and largest size of the compact search's main table, in bytes (`None`:
+    /// as `memory` allows). Tests make it small, so that it grows and overflows.
+    pub table_bytes: Option<(u64, u64)>,
+}
+
+impl Limits {
+    /// Why a search that holds `states` states after `seconds` must stop, if it must.
+    pub(crate) fn reached(&self, states: u64, seconds: f64) -> Option<String> {
+        if let Some(max) = self.max_states.filter(|&max| states >= max) {
+            return Some(format!("state limit {} reached", memory::group(max)));
+        }
+        if let Some(max) = self.max_seconds.filter(|&max| seconds >= max) {
+            return Some(format!("time limit {max} s reached"));
+        }
+        let why = self.memory.as_ref()?.should_stop()?;
+        Some(format!("memory limit reached ({why})"))
+    }
+}
+
+/// One progress line: elapsed, `what` the search is doing, states stored,
+/// expansions per second, the search's memory and the free RAM.
+pub(crate) fn progress_line(limits: &Limits, t: f64, what: &str, stored: u64, expanded: u64, bytes: u64) {
+    let free = limits.memory.as_ref().map(|g| format!("  free {}", memory::gb(g.last_available()))).unwrap_or_default();
+    println!(
+        "{}{t:>7.0}s  {what}  stored {:>13}  {:>6.0}k/s  {:>7.0} MB{free}",
+        limits.progress_prefix,
+        memory::group(stored),
+        expanded as f64 / t.max(0.001) / 1000.0,
+        bytes as f64 / (1 << 20) as f64,
+    );
 }
 
 impl Default for Limits {
@@ -56,6 +90,8 @@ impl Default for Limits {
             verbose: false,
             block_bytes: 64 << 20,
             merge: true,
+            bound: None,
+            table_bytes: None,
         }
     }
 }
@@ -64,14 +100,20 @@ impl Default for Limits {
 pub struct SearchResult {
     pub method: &'static str,
     pub solution: Option<Vec<Move>>,
-    /// BFS only: the solution is a shortest one, or (with no solution) none exists.
+    /// Breadth-first searches only: the solution is a shortest one, or (with no
+    /// solution) none exists.
     pub proven: bool,
     /// Why the search stopped early (limit reached), if it did.
     pub stopped: Option<String>,
+    /// The known length the search was bounded by (`Limits::bound`), if it was.
+    pub bound: Option<u32>,
     pub states: u64,
     pub expanded: u64,
     /// Deepest BFS layer completed.
     pub depth: u32,
+    /// Breadth-first searches: how many states each depth has, as far as all of them
+    /// are known. Both searches must agree on it (tests/compact.rs).
+    pub layers: Vec<u64>,
     pub seconds: f64,
     pub bounds_hits: u64,
     pub quirks: u64,
@@ -218,6 +260,7 @@ struct Run<'a> {
     /// Bytes held outside the store (greedy's open list).
     other_bytes: usize,
     next_report: f64,
+    layers: Vec<u64>,
 }
 
 impl<'a> Run<'a> {
@@ -240,6 +283,7 @@ impl<'a> Run<'a> {
             extra_quirks: 0,
             other_bytes: 0,
             next_report: limits.progress.unwrap_or(f64::INFINITY),
+            layers: Vec::new(),
         };
         Ok((run, init))
     }
@@ -272,22 +316,7 @@ impl<'a> Run<'a> {
 
     /// Why the search must stop now, if it must: states, time or memory.
     fn over_limit(&self) -> Option<String> {
-        if let Some(max) = self.limits.max_states {
-            if self.store.len() as u64 >= max {
-                return Some(format!("state limit {} reached", memory::group(max)));
-            }
-        }
-        if let Some(max) = self.limits.max_seconds {
-            if self.seconds() >= max {
-                return Some(format!("time limit {max} s reached"));
-            }
-        }
-        if let Some(guard) = &self.limits.memory {
-            if let Some(why) = guard.should_stop() {
-                return Some(format!("memory limit reached ({why})"));
-            }
-        }
-        None
+        self.limits.reached(self.store.len() as u64, self.seconds())
     }
 
     /// Asks the memory guard before the store allocates for `n` more states.
@@ -307,17 +336,7 @@ impl<'a> Run<'a> {
             return;
         }
         self.next_report = t + self.limits.progress.unwrap_or(f64::INFINITY);
-        let free = self.limits.memory.as_ref().map(|g| format!("  free {}", memory::gb(g.last_available()))).unwrap_or_default();
-        println!(
-            "{}{:>7.0}s  {}  stored {:>13}  {:>6.0}k/s  {:>7.0} MB{}",
-            self.limits.progress_prefix,
-            t,
-            what(),
-            memory::group(self.store.len() as u64),
-            self.expanded as f64 / t.max(0.001) / 1000.0,
-            self.bytes() as f64 / (1 << 20) as f64,
-            free
-        );
+        progress_line(&self.limits, t, &what(), self.store.len() as u64, self.expanded, self.bytes() as u64);
     }
 
     fn result(&self, method: &'static str, solution: Option<Vec<Move>>, proven: bool, stopped: Option<String>, depth: u32) -> SearchResult {
@@ -326,9 +345,11 @@ impl<'a> Run<'a> {
             solution,
             proven,
             stopped,
+            bound: None,
             states: self.store.len() as u64,
             expanded: self.expanded,
             depth,
+            layers: self.layers.clone(),
             seconds: self.seconds(),
             bounds_hits: self.sim.bounds_hits + self.extra_bounds_hits,
             quirks: self.sim.quirks + self.extra_quirks,
@@ -401,6 +422,7 @@ pub fn bfs(lv: &Level, limits: &Limits) -> Result<SearchResult, String> {
     let mut depth = 0u32;
     while layer_start < run.store.len() {
         let layer_end = run.store.len();
+        run.layers.push((layer_end - layer_start) as u64);
         if run.limits.verbose {
             println!(
                 "{}  depth {depth}: {} states in layer, {} total, {:.1} s",

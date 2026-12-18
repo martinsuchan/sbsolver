@@ -46,9 +46,9 @@ Adv_Food_Trap;Winter levels;2;1;1;0;36;ours = breadbox;36;yes;36;21012;0.02;prov
 Adv_Food_Teleporters;Winter levels;2;2;0;2;36;ours = breadbox;36;yes;36;11897;0.02;proven shortest;2026-12-18
 Adv_Food_Boxes;Winter levels;2;2;2;0;77;ours = breadbox;77;yes;77;39242026;20.20;proven shortest;2026-12-18
 FinalLevel;Final level;3;3;1;0;79;ours = breadbox;79;yes;79;41241771;56.53;proven shortest;2026-12-18
-WIP_Hook_hard;Space levels;3;0;1;0;84;breadbox;;;39;782235890;841.00;unsolved: bfs memory limit reached (no room for 0.0 GB more) at depth 38 after 782235890 states;2026-12-18
+WIP_Hook_hard;Space levels;3;0;1;0;75;ours;75;yes;75;613591827;132.67;proven shortest (compact, bound 84);2026-12-18
 Food04_hard;Space levels;1;26;0;0;60;ours = breadbox;60;yes;60;21299;0.02;proven shortest;2026-12-18
 WIP_TrapHat;Space levels;3;0;1;0;63;ours = breadbox;63;yes;63;272956813;203.23;proven shortest;2026-12-18
 HoriHangerStack_hard;Space levels;2;0;3;0;40;ours = breadbox;40;yes;40;157397846;74.90;proven shortest;2026-12-18
 Teleporter02_Hard;Space levels;2;0;1;2;69;ours = breadbox;69;yes;69;354820;0.22;proven shortest;2026-12-18
-WIP_Elevator_hard;Space levels;3;0;3;0;90;breadbox;;;52;643823833;702.82;unsolved: bfs memory limit reached (no room for 0.0 GB more) at depth 51 after 643823833 states;2026-12-18
+WIP_Elevator_hard;Space levels;3;0;3;0;84;ours;84;yes;84;3922746700;696.58;proven shortest (compact, bound 84);2026-12-18

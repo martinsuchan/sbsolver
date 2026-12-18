@@ -259,6 +259,16 @@ impl MemoryGuard {
         self.check(&st.last, extra).is_none()
     }
 
+    /// Bytes that can be allocated before a limit is reached (fresh reading).
+    pub fn room(&self) -> i64 {
+        let mut st = self.lock();
+        st.last = (self.sampler)();
+        st.last_at = Some(Instant::now());
+        let s = &st.last;
+        let budget = if self.budget == i64::MAX { i64::MAX } else { self.budget - s.private_bytes };
+        budget.min(s.available_physical - self.floor).min(s.available_commit - self.floor)
+    }
+
     /// Forces the next `should_stop` to take a fresh reading (tests).
     pub fn expire_reading(&self) {
         self.lock().last_at = None;

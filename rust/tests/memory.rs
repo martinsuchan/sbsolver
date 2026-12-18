@@ -93,6 +93,20 @@ fn fixed_budget_and_can_grow() {
 }
 
 #[test]
+fn room_is_what_is_left_to_the_nearest_limit() {
+    // Budget 1 + 12 GB with 1 GB held; floor 4 GB of 16 GB free.
+    let fake = Fake::new(16);
+    let g = MemoryGuard::auto_with(fake.sampler());
+    assert_eq!(g.room(), 12 * GB);
+    fake.private.store(11 * GB, Ordering::Relaxed);
+    assert_eq!(g.room(), 2 * GB, "the budget is nearer");
+    fake.free.store(5 * GB, Ordering::Relaxed);
+    assert_eq!(g.room(), GB, "the floor is nearer");
+    let g = MemoryGuard::max_with(fake.sampler());
+    assert_eq!(g.room(), 5 * GB - g.floor(), "no budget");
+}
+
+#[test]
 fn parse_accepts_auto_max_off_and_gigabytes() {
     assert!(MemoryGuard::parse("off").unwrap().is_none());
     assert_eq!(MemoryGuard::parse("auto").unwrap().unwrap().mode(), sbsolve::memory::MemoryMode::Auto);

@@ -62,6 +62,16 @@ fn saved_solutions_replay_to_a_win() {
     eprintln!("{checked} solution files replayed");
 }
 
+/// `solve --bound auto` relies on it.
+#[test]
+fn the_known_length_is_the_best_one_recorded() {
+    let Some(root) = sbsolve::root_with_levels() else { return };
+    for (name, row) in sbsolve::results::read(&root) {
+        let lv = sbsolve::load_level(&root, &name).unwrap();
+        assert_eq!(sbsolve::results::known_length(&root, &lv), row.best.parse().ok(), "{name}");
+    }
+}
+
 #[test]
 fn record_columns_are_consistent() {
     // best <= our, bound <= best, and a proven level's bound is its length.

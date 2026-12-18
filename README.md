@@ -37,6 +37,7 @@ tools/render_level_map.py    levels/map.json + results -> docs/level-map.svg/.md
 tools/import_breadbox.py     Raiter's archive -> solutions/breadbox/ (docs/008)
 levels/                   extracted levels (not in git, see above; index.json = levels in game-number order, map.json = level map)
 rust/                     crate `sbsolve`: physics, search, CLI, tests (docs/002, docs/003)
+rust/src/compact/         BFS for big levels, 5 to 10 times less memory (docs/013)
 tests-data/saves/         recorded game states for the oracle test (not in git, docs/002)
 tests-data/bfs-baseline.csv  pinned BFS node counts (tests/bfs_baseline.rs)
 solutions/<Level>.txt     shortest solution known (header says whether proven)
@@ -51,7 +52,7 @@ cd rust
 cargo build --release
 target\release\sbsolve info                          # levels and their contents
 target\release\sbsolve show Start_01                 # print the start
-target\release\sbsolve solve Start_01                # BFS: shortest solution, recorded
+target\release\sbsolve solve Start_01                # shortest solution, recorded
 target\release\sbsolve solve WIP_TrapHat --seconds 600 --memory max
 target\release\sbsolve solve --all --method greedy   # quick, not shortest
 target\release\sbsolve solve --levels-list Double07,Triple01 --no-record
@@ -66,15 +67,16 @@ and records the result (`docs/results.*`, `solutions/`).
 
 | option | default | meaning |
 | --- | --- | --- |
-| `--method bfs\|greedy\|both` | `bfs` | BFS proves the shortest; greedy finds a solution fast, proves nothing |
+| `--method auto\|compact\|bfs\|greedy\|both` | `auto` | `compact`: breadth-first search for big levels, faster and with 5 to 10 times less memory, but only for levels without fruit and portals ([docs/013](docs/013-2026-12-18-compact-search.md)). `bfs`: the reference BFS, takes every level. Both prove the shortest solution. `auto`: `compact` if it can take the level, else `bfs`. `greedy`: finds a solution fast, proves nothing. `both`: `greedy`, then `auto` |
+| `--bound auto\|off\|N` | `auto` | `compact` only: a solution of N moves is known, so skip states that cannot win within N. `auto` takes the shortest one in `solutions/` that replays to a win. The answer stays the shortest; fewer states are stored |
 | `--memory auto\|max\|off\|GB` | `auto` | `auto` (PC in use): budget = 3/4 of the RAM free at start, leave max(4 GB, 15 % RAM) free. `max` (PC left to the solver): until max(1 GB, 3 % RAM) is left or Windows starts paging the process. `GB`, e.g. `12`: that much, with `max`'s checks. `off`: no check, and `--states` defaults to 50,000,000 ([docs/007](docs/007-2026-12-18-cli-and-memory-limit.md)) |
 | `--seconds N` | none | give up after N seconds |
 | `--states N` | none | give up after N stored states |
-| `--threads N` | all cores | BFS worker threads; counts and answers do not depend on it |
+| `--threads N` | all cores | worker threads of `bfs` and `compact`; lengths and counts do not depend on it. Of several shortest solutions, `compact` may return a different one each time |
 | `--progress N` | 1 (10 in batch) | progress line every N seconds; `0` silences |
 | `--quiet` | off | no progress lines |
-| `-v` | off | BFS: also one line per completed depth |
-| `--no-merge` | merging on | keep interchangeable snakes and identical boxes apart. By default states that differ only by swapping them are stored once ([docs/010](docs/010-2026-12-18-merging-interchangeable-objects.md)). Same answers, more states |
+| `-v` | off | `bfs`, `compact`: also one line per completed depth |
+| `--no-merge` | merging on | `bfs`: keep interchangeable snakes and identical boxes apart. By default states that differ only by swapping them are stored once ([docs/010](docs/010-2026-12-18-merging-interchangeable-objects.md)). Same answers, more states |
 | `--no-record` | off | do not write the results table or solution files |
 
 The run starts with one line of its limits, then prints progress lines and the result:

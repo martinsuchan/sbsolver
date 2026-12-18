@@ -2,7 +2,7 @@
 
 Generated from `results.csv` by `sbsolve`; do not edit by hand.
 
-Levels: 53. Solved by us: 51. Proven shortest: 51. With a known solution: 53. Ours as short as the best known: 51.
+Levels: 53. Solved by us: 53. Proven shortest: 53. With a known solution: 53. Ours as short as the best known: 53.
 
 *Best* is the shortest known solution from any source, and *Source* says who holds it (`ours`, or a reference set under `solutions/`, e.g. `breadbox`: docs/008). *Our* is our shortest, and *Proven* says whether breadth-first search showed that nothing shorter exists. *Bound* is how far BFS got: no solution is shorter. Moves count snake steps only; switching snakes is free.
 
@@ -55,9 +55,9 @@ Levels: 53. Solved by us: 51. Proven shortest: 51. With a known solution: 53. Ou
 | 44 | Adv_Food_Teleporters | Winter levels | 2 | 2 | 0 | 2 | 36 | ours = breadbox | 36 | yes | 36 | 11897 | 0.02 | proven shortest |
 | 45 | Adv_Food_Boxes | Winter levels | 2 | 2 | 2 | 0 | 77 | ours = breadbox | 77 | yes | 77 | 39242026 | 20.20 | proven shortest |
 | 52 | FinalLevel | Final level | 3 | 3 | 1 | 0 | 79 | ours = breadbox | 79 | yes | 79 | 41241771 | 56.53 | proven shortest |
-| 57 | WIP_Hook_hard | Space levels | 3 | 0 | 1 | 0 | 84 | breadbox |  |  | 39 | 782235890 | 841.00 | unsolved: bfs memory limit reached (no room for 0.0 GB more) at depth 38 after 782235890 states |
+| 57 | WIP_Hook_hard | Space levels | 3 | 0 | 1 | 0 | 75 | ours | 75 | yes | 75 | 613591827 | 132.67 | proven shortest (compact, bound 84) |
 | 58 | Food04_hard | Space levels | 1 | 26 | 0 | 0 | 60 | ours = breadbox | 60 | yes | 60 | 21299 | 0.02 | proven shortest |
 | 59 | WIP_TrapHat | Space levels | 3 | 0 | 1 | 0 | 63 | ours = breadbox | 63 | yes | 63 | 272956813 | 203.23 | proven shortest |
 | 60 | HoriHangerStack_hard | Space levels | 2 | 0 | 3 | 0 | 40 | ours = breadbox | 40 | yes | 40 | 157397846 | 74.90 | proven shortest |
 | 61 | Teleporter02_Hard | Space levels | 2 | 0 | 1 | 2 | 69 | ours = breadbox | 69 | yes | 69 | 354820 | 0.22 | proven shortest |
-| 62 | WIP_Elevator_hard | Space levels | 3 | 0 | 3 | 0 | 90 | breadbox |  |  | 52 | 643823833 | 702.82 | unsolved: bfs memory limit reached (no room for 0.0 GB more) at depth 51 after 643823833 states |
+| 62 | WIP_Elevator_hard | Space levels | 3 | 0 | 3 | 0 | 84 | ours | 84 | yes | 84 | 3922746700 | 696.58 | proven shortest (compact, bound 84) |
