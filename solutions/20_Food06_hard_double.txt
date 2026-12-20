@@ -1,0 +1,6 @@
+Level: 20 (50)
+🟩 🠊  🟦 🠊 🠊 🠉  🟩 🠊 🠊 🠊 🠊 🠋 🠋 🠈 🠈
+🟦 🠊 🠉 🠊 🠊 🠊 🠊 🠉 🠊 🠋 🠈 🠈 🠈 🠈 🠈 🠈 🠋 🠊 🠊  🟩 🠉 🠉 🠈 🠈  🟦 🠊 🠉 🠉 🠈  🟩 🠈
+🟦 🠉 🠈  🟩 🠈 🠈  🟦 🠈 🠈  🟩 🠉  🟦 🠈 🠈 🠈 🠈
+
+# Food06_hard_double: 50 moves, shortest, proven by bfs (9659 states)

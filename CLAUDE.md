@@ -24,8 +24,8 @@ in `rust/rust-toolchain.toml`.
 - **A new rule or behaviour gets a micro test** in `tests/rules.rs`, written in the
   ASCII notation of `RawLevel::from_ascii`.
 - **Every saved solution must replay to a win** (`tests/levels.rs`).
-  `solutions/<Level>.txt` holds the shortest known solution, and its header says
-  whether BFS proved it. It is
+  `solutions/<No>_<Level>.txt` (`20_...`, `star1_...`, `final_...`; docs/014) holds the shortest
+  known solution, and its comment says whether BFS proved it. It is
   written by `sbsolve solve ...` (it records unless `--no-record`), which also updates
   `docs/results.csv` and regenerates `docs/results.md` and `docs/results.xlsx`. Do not edit those by hand.
   `best`/`bestSource` include reference solutions (`solutions/breadbox/`), and `bound` is how

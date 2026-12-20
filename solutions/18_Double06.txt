@@ -1,0 +1,5 @@
+Level: 18 (35)
+🟩 🠉 🠈 🠈 🠉 🠉 🠈 🠈 🠈 🠉 🠉 🠈 🠉 🠉 🠊 🠊 🠊  🟦 🠉 🠈 🠈 🠈  🟩 🠊 🠉 🠈 🠈 🠈
+🟦 🠉 🠉 🠈 🠈 🠈 🠈 🠋  🟩 🠈 🠈 🠈
+
+# Double06: 35 moves, shortest, proven by bfs (18360 states)

@@ -1,4 +1,0 @@
-# Teleporter02_Hard: 69 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-star5.txt, proven minimal by the archive
-# snakes: 1 = Snake03, 2 = Snake01
-# archive colours: red = 2, blue = 1
-2R1L2UULDLU1ULDLL2UULLLDDRRRRRRUUURRDDLUUL1U2UUUL1LUUURRUULLDLUUULURRRRRR2URRR

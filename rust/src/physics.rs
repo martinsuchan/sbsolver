@@ -748,7 +748,7 @@ pub fn render(lv: &Level, st: &State) -> String {
     let mut objs: Vec<(char, Vec<Cell>)> = Vec::new();
     for (i, b) in st.snakes().iter().enumerate() {
         if !b.is_empty() {
-            let letter = ['R', 'G', 'B', 'Y', 'P'][i % 5];
+            let letter = ['R', 'G', 'B', 'Y', 'P'][lv.colour(i)];
             objs.push((letter, b.to_vec()));
         }
     }

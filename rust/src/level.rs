@@ -54,6 +54,19 @@ impl Dir {
         }
     }
 
+    pub fn arrow(self) -> char {
+        match self {
+            Dir::Up => '\u{1F809}',
+            Dir::Down => '\u{1F80B}',
+            Dir::Left => '\u{1F808}',
+            Dir::Right => '\u{1F80A}',
+        }
+    }
+
+    pub fn from_arrow(c: char) -> Option<Dir> {
+        Dir::ALL.into_iter().find(|d| d.arrow() == c)
+    }
+
     pub fn index(self) -> usize {
         self as usize
     }
@@ -285,6 +298,17 @@ impl RawLevel {
 }
 
 impl Level {
+    /// A snake's colour in the game: 0 red (Snake01), 1 green (Snake02), 2 blue
+    /// (Snake03); docs/014. Snakes with other names count on by position.
+    pub fn colour(&self, snake: usize) -> usize {
+        match self.snakes[snake].name.as_str() {
+            "Snake01" => 0,
+            "Snake02" => 1,
+            "Snake03" => 2,
+            _ => snake % 5,
+        }
+    }
+
     pub fn load(path: &Path) -> Result<Level, String> {
         let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
         Ok(Level::build(RawLevel::from_json_str(&text)?))

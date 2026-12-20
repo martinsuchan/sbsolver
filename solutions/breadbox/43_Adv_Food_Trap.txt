@@ -1,0 +1,6 @@
+Level: 43 (36)
+🟥 🠊  🟦 🠉  🟥 🠉 🠈  🟦 🠊 🠊 🠊 🠉 🠈 🠋 🠈 🠋 🠋  🟥 🠈 🠈 🠉  🟦 🠊 🠊 🠊 🠋 🠈
+🟥 🠊  🟦 🠈  🟥 🠊 🠊  🟦 🠉 🠊 🠊 🠊 🠉  🟥 🠉 🠊 🠊  🟦 🠉 🠉 🠉
+
+# Adv_Food_Trap: 36 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-43.txt

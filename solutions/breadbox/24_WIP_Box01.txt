@@ -1,0 +1,6 @@
+Level: 24 (26)
+🟥 🠈 🠉 🠉 🠊 🠉  🟦 🠉 🠈 🠋  🟥 🠉 🠈 🠈 🠉 🠉  🟦 🠈 🠉 🠉  🟥 🠊 🠊 🠊 🠊 🠋
+🟦 🠊 🠊 🠊 🠊 🠉
+
+# WIP_Box01: 26 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-24.txt

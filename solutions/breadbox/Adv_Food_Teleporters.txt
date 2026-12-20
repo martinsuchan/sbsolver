@@ -1,4 +1,0 @@
-# Adv_Food_Teleporters: 36 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-44.txt, proven minimal by the archive
-# snakes: 1 = Snake01, 2 = Snake02
-# archive colours: red = 1, green = 2
-1RD2UR1LULLUR2U1U2RR1RRUR2U1RR2RU1DRRRR2RRRR1UUUU

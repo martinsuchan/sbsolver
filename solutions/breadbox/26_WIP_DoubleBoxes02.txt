@@ -1,0 +1,6 @@
+Level: 26 (35)
+🟥 🠈  🟦 🠉 🠊 🠊  🟥 🠉 🠊 🠉 🠉 🠊 🠊 🠉 🠉 🠈 🠈 🠋 🠋 🠊 🠊 🠉 🠊 🠉
+🟦 🠊 🠊 🠊 🠊 🠉 🠊 🠊 🠊 🠉  🟥 🠉 🠊 🠊 🠊 🠉
+
+# WIP_DoubleBoxes02: 35 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-26.txt

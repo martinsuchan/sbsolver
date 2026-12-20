@@ -1,0 +1,5 @@
+Level: 27 (49)
+🟥 🠈 🠈 🠈 🠉 🠊 🠊 🠋  🟩 🠊 🠊 🠉  🟥 🠋 🠈 🠉 🠉 🠈  🟩 🠊  🟥 🠉 🠈 🠉  🟩 🠉
+🟥 🠊 🠉 🠉 🠉 🠊 🠊 🠉 🠉 🠈 🠉 🠉 🠉 🠈 🠈 🠈 🠋 🠋 🠋 🠋 🠊 🠋 🠋 🠋 🠊 🠊  🟩 🠊  🟥 🠊 🠊 🠊
+
+# WIP_DoubleBoxes01: 49 moves, shortest, proven by bfs (84923 states)

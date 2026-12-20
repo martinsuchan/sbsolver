@@ -1,3 +1,0 @@
-# BoxStacking01_easy: 45 moves, shortest, proven by bfs (75999713 states)
-# snakes: 1 = Snake01, 2 = Snake03
-1LLL2LDLUU1DR2RDL1RUUR2ULUULL1RUURU2U1URU2RUR1UR2R1UUURUUL

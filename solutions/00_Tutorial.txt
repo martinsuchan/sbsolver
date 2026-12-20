@@ -1,0 +1,4 @@
+Level: 0 (29)
+🠊 🠊 🠊 🠋 🠊 🠊 🠉 🠉 🠊 🠊 🠊 🠋 🠊 🠊 🠊 🠊 🠉 🠊 🠊 🠊 🠉 🠈 🠈 🠈 🠈 🠉 🠉 🠉 🠈
+
+# Tutorial: 29 moves, shortest, proven by bfs (1233 states)

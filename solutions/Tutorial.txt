@@ -1,3 +1,0 @@
-# Tutorial: 29 moves, shortest, proven by bfs (1233 states)
-# snakes: 1 = Snake01
-RRRDRRUURRRDRRRRURRRULLLLUUUL

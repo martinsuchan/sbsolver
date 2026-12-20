@@ -1,0 +1,6 @@
+Level: 13 (44)
+🟩 🠉 🠉  🟦 🠉 🠉 🠉 🠊 🠊 🠋  🟩 🠉 🠊 🠊 🠉 🠉 🠉  🟦 🠈 🠋  🟩 🠈 🠉 🠉 🠊 🠋 🠋 🠋 🠈 🠈 🠈
+🠈 🠈  🟦 🠈 🠈 🠈 🠈 🠈 🠈 🠈  🟩 🠈 🠈 🠈 🠈 🠈  🟦 🠉 🠈 🠉 🠉
+
+# Double03: 44 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-13.txt

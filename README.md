@@ -40,7 +40,7 @@ rust/                     crate `sbsolve`: physics, search, CLI, tests (docs/002
 rust/src/compact/         BFS for big levels, 5 to 10 times less memory (docs/013)
 tests-data/saves/         recorded game states for the oracle test (not in git, docs/002)
 tests-data/bfs-baseline.csv  pinned BFS node counts (tests/bfs_baseline.rs)
-solutions/<Level>.txt     shortest solution known (header says whether proven)
+solutions/<No>_<Level>.txt  shortest solution known, says whether proven (format: solutions/README.md, docs/014)
 solutions/breadbox/       reference: Brian Raiter's shortest-solution archive (tools/import_breadbox.py, docs/008)
 docs/                     milestone log; results.csv = the results record, results.md + results.xlsx = its views
 ```
@@ -94,14 +94,16 @@ A search stopped by a limit says why: `state limit ... reached`, `time limit ...
 
 Moves are `U D L R`. A digit `1`-`9` selects the snake: `1RRU2LL` means snake 1
 goes right, right, up, then snake 2 goes left, left. Snakes are numbered in level
-order (`show` lists them). Switching snakes is not a move.
+order (`show` lists them with their colours). Switching snakes is not a move. `play` and
+`verify --moves` also take the arrows and coloured squares of the solution files.
 
 ## Results
 
+The shortest solutions, readable for players: [solutions/](solutions/).
 See [docs/results.md](docs/results.md) (also `docs/results.xlsx`) and the level map with unlock order,
 [docs/level-map.md](docs/level-map.md).
 
-`solutions/breadbox/` holds Brian Raiter's solutions, converted to our notation. Source:
+`solutions/breadbox/` holds Brian Raiter's solutions, as he wrote them. Source:
 his [Snakebird Shortest Solution Archive](https://www.muppetlabs.com/~breadbox/snakeboard/),
 made with his solver [sbird](https://www.muppetlabs.com/~breadbox/software/sbird.html).
 Each file names the page it comes from. We use them to check our results

@@ -1,0 +1,5 @@
+Level: 44 (36)
+🟥 🠊 🠋  🟩 🠉 🠊  🟥 🠈 🠉 🠈 🠈 🠉 🠊  🟩 🠉  🟥 🠉  🟩 🠊 🠊  🟥 🠊 🠊 🠉 🠊  🟩 🠉  🟥 🠊 🠊
+🟩 🠊 🠉  🟥 🠋 🠊 🠊 🠊 🠊  🟩 🠊 🠊 🠊 🠊  🟥 🠉 🠉 🠉 🠉
+
+# Adv_Food_Teleporters: 36 moves, shortest, proven by bfs (11897 states)

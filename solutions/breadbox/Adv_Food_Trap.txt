@@ -1,4 +1,0 @@
-# Adv_Food_Trap: 36 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-43.txt, proven minimal by the archive
-# snakes: 1 = Snake01, 2 = Snake03
-# archive colours: red = 1, blue = 2
-1R2U1UL2RRRULDLDD1LLU2RRRDL1R2L1RR2URRRU1URR2UUU

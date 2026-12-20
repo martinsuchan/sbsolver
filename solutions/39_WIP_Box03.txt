@@ -1,0 +1,5 @@
+Level: 39 (53)
+🠉 🠈 🠈 🠋 🠋 🠊 🠉 🠊 🠊 🠊 🠋 🠋 🠈 🠉 🠈 🠈 🠉 🠊 🠊 🠋 🠈 🠈 🠈 🠉 🠊 🠊 🠊 🠋 🠊 🠉 🠉 🠈
+🠈 🠉 🠊 🠊 🠉 🠈 🠉 🠉 🠉 🠉 🠊 🠊 🠉 🠉 🠉 🠉 🠊 🠉 🠉 🠊 🠊
+
+# WIP_Box03: 53 moves, shortest, proven by bfs (69831 states)

@@ -26,7 +26,8 @@ sbsolve <command> [options]
   results                      regenerate docs/results.md from docs/results.csv
 
 Levels are named by scene (levels/<name>.json), case-insensitive. Moves: U D L R,
-a digit 1-9 selects the snake (see moves.rs).
+a digit 1-9 selects the snake. The arrows and coloured squares of the solution
+files work too (see moves.rs).
 
 solve options:
   --method M                 auto     compact = BFS for big levels, 5 to 10 times less
@@ -118,14 +119,14 @@ fn run(args: &[String]) -> Result<bool, String> {
             let st = Sim::new(&lv).initial_state()?;
             println!("{} ({}), deathY {}", lv.name, lv.world, lv.death_y);
             for (i, s) in lv.snakes.iter().enumerate() {
-                println!("  snake {} = {} ({}), length {}", i + 1, s.name, ['R', 'G', 'B', 'Y', 'P'][i % 5], s.body.len());
+                println!("  snake {} = {} ({}), length {}", i + 1, s.name, ["red", "green", "blue", "yellow", "purple"][lv.colour(i)], s.body.len());
             }
             print!("{}", render(&lv, &st));
             Ok(true)
         }
         "play" => {
             let lv = sbsolve::load_level(&root, args.get(1).ok_or("play <level> <moves>")?)?;
-            let mv = moves::parse(args.get(2).ok_or("play <level> <moves>")?)?;
+            let mv = moves::parse_for(&lv, args.get(2).ok_or("play <level> <moves>")?)?;
             let mut sim = Sim::new(&lv);
             let mut st = sim.initial_state()?;
             println!("start\n{}", render(&lv, &st));
@@ -155,16 +156,14 @@ fn run(args: &[String]) -> Result<bool, String> {
             let mut ok = true;
             if let Some(m) = opt(args, "--moves") {
                 let lv = sbsolve::load_level(&root, which)?;
-                ok &= verify_one(&lv, m, "--moves");
+                ok &= verify_one(&lv, moves::parse_for(&lv, m), "--moves");
             } else {
                 for name in levels_arg(&root, which) {
                     let lv = sbsolve::load_level(&root, &name)?;
-                    for (label, path) in [
-                        ("best", root.join("solutions").join(format!("{name}.txt"))),
-                        ("breadbox", root.join("solutions").join("breadbox").join(format!("{name}.txt"))),
-                    ] {
+                    for (label, dir) in [("best", ""), ("breadbox", "breadbox")] {
+                        let path = results::solution_path(&root, dir, &lv.name);
                         if path.exists() {
-                            ok &= verify_one(&lv, &results::read_solution(&path)?, label);
+                            ok &= verify_one(&lv, results::read_solution(&lv, &path), label);
                         }
                     }
                 }
@@ -270,8 +269,8 @@ fn solve(root: &Path, args: &[String]) -> Result<bool, String> {
     Ok(true)
 }
 
-fn verify_one(lv: &Level, m: &str, label: &str) -> bool {
-    match moves::parse(m).and_then(|mv| moves::replay(lv, &mv).map(|r| (mv.len(), r))) {
+fn verify_one(lv: &Level, m: Result<Vec<moves::Move>, String>, label: &str) -> bool {
+    match m.and_then(|mv| moves::replay(lv, &mv).map(|r| (mv.len(), r))) {
         Ok((n, r)) if r.won => {
             println!("{:26} {label:6} OK   {n} moves", lv.name);
             true

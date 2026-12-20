@@ -1,0 +1,8 @@
+Level: ★1 (84)
+🟥 🠉 🠊 🠊 🠋  🟦 🠈 🠉 🠉  🟥 🠈  🟩 🠉  🟥 🠈 🠉 🠉  🟩 🠊 🠉 🠉 🠈 🠉 🠉 🠈 🠉
+🟦 🠊 🠉 🠈 🠉 🠈  🟩 🠊 🠊  🟥 🠊 🠉 🠉 🠉  🟩 🠉 🠉 🠈  🟥 🠊 🠊 🠊 🠉 🠉 🠉 🠊 🠉 🠉 🠉 🠈 🠈
+🠈 🠉 🠈 🠈 🠈 🠉 🠉 🠉 🠈 🠈 🠋  🟩 🠈 🠈 🠈 🠉 🠈 🠈  🟦 🠈 🠈 🠈  🟥 🠋 🠋 🠈 🠈 🠈
+🟩 🠈 🠈 🠈 🠈 🠋  🟦 🠈 🠈 🠈 🠈  🟥 🠉  🟦 🠈  🟥 🠉 🠈
+
+# WIP_Hook_hard: 84 moves, archive marks it not proven minimal (?)
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-star1.txt

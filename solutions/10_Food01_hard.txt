@@ -1,0 +1,5 @@
+Level: 10 (33)
+🠉 🠊 🠉 🠉 🠉 🠊 🠊 🠊 🠊 🠉 🠈 🠈 🠈 🠈 🠉 🠉 🠉 🠈 🠈 🠈 🠈 🠈 🠉 🠈 🠉 🠊 🠊 🠊 🠊 🠉 🠉 🠉
+🠊
+
+# Food01_hard: 33 moves, shortest, proven by bfs (1597 states)

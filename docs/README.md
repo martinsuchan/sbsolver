@@ -36,3 +36,4 @@ edit. Keep entries short: what changed, why, what is still open.
 - [011](011-2026-12-18-game-data-stays-out-of-the-repository.md): levels and recorded saves are not in git; extraction defaults, tests skip without them
 - [012](012-2026-12-18-performance-analysis-and-prototype.md): where time and memory go, what carries over from Fish Fillets, and a prototype at 3.5 bytes per state; levels 57 (75 moves) and 62 (84) solved with it
 - [013](013-2026-12-18-compact-search.md): the prototype becomes `--method compact`, the old BFS stays as the reference; 57 proven at 75 and 62 at 84, so all 53 levels are proven
+- [014](014-2026-12-20-readable-solution-files.md): solution files named by the number in the game and written as arrows and coloured squares, like Raiter's archive; snake colours

@@ -1,0 +1,10 @@
+Level: ??? (79)
+🟩 🠊 🠉 🠊 🠊  🟥 🠉  🟩 🠉 🠉  🟥 🠈 🠉 🠊  🟩 🠈 🠈  🟥 🠋  🟦 🠉
+🟥 🠈 🠈  🟦 🠊 🠊  🟩 🠉 🠊  🟥 🠉  🟦 🠊  🟩 🠉 🠈  🟥 🠊  🟩 🠈  🟥 🠊 🠉 🠈
+🟦 🠊 🠉  🟩 🠈  🟦 🠊 🠉 🠊 🠉 🠊 🠊 🠊 🠉 🠊 🠉 🠊 🠋 🠈 🠈 🠈  🟩 🠉
+🟦 🠈  🟥 🠈 🠉  🟦 🠉 🠈  🟩 🠊  🟦 🠉  🟩 🠊 🠊  🟥 🠊  🟦 🠊 🠊  🟥 🠉 🠊 🠊
+🟦 🠊  🟥 🠊  🟦 🠊  🟥 🠊 🠊 🠊 🠉  🟦 🠊  🟩 🠊 🠊  🟦 🠉  🟥 🠊  🟩 🠊 🠊
+🟥 🠊  🟩 🠊
+
+# FinalLevel: 79 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-final.txt

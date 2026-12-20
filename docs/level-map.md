@@ -12,10 +12,11 @@ read from the game's `LevelSelector` scene) and `docs/results.csv`. Do not edit 
 - **Finishing a level unlocks its four neighbours** on the grid (left, right, up, down), whatever
   their number (`LevelNode.DoUnlocks`). Numbers only label the levels; they do not order them.
   The order you play in is any path through the grid from Tutorial.
-- **The final level (52, `FinalLevel`)** is a special-unlock node: no neighbour opens
+- **The final level (`FinalLevel`)** is a special-unlock node: no neighbour opens
   it. It opens once all of these are finished (`LevelGrid.m_FinalRequiresCompleted`):
-  `WIP_Hook_hard`, `Food04_hard`, `WIP_TrapHat`, `HoriHangerStack_hard`, `Teleporter02_Hard`, `WIP_Elevator_hard`. These are the six star levels (57-62) at the
+  ★1 `WIP_Hook_hard`, ★2 `Food04_hard`, ★3 `WIP_TrapHat`, ★4 `HoriHangerStack_hard`, ★5 `Teleporter02_Hard`, ★6 `WIP_Elevator_hard`. These are the six star levels at the
   edges of the map, which are themselves unlocked by their neighbours like any other level.
+- In the game's data the star levels are numbers 57-62 and the final level is 52.
 - Every scene called `WIP_...` or `Wip_...` is a real, numbered node on this map. The prefix is only
   the developers' working name ("work in progress") and was never renamed.
 
@@ -25,12 +26,12 @@ Rows are map rows (top = up), columns go left to right; ★ = required for the f
 
 | x=-2 | x=-1 | x=0 | x=1 | x=2 | x=3 | x=4 | x=5 | x=6 | x=7 | x=8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  | ★**59** WIP_TrapHat |  |  |  |  |
+|  |  |  |  |  |  | **★3** WIP_TrapHat |  |  |  |  |
 |  |  |  |  | **44** Adv_Food_Teleporters | **45** Adv_Food_Boxes | **28** BoxTrap01 | **29** BoxStacking01_easy |  |  |  |
-|  |  | ★**58** Food04_hard | **43** Adv_Food_Trap | **42** Adv_Food_01 | **41** Adv_Food_02 | **25** WIP_Box02 | **26** WIP_DoubleBoxes02 | **27** WIP_DoubleBoxes01 | **40** WIP_TowerBoxes01_hard | ★**60** HoriHangerStack_hard |
+|  |  | **★2** Food04_hard | **43** Adv_Food_Trap | **42** Adv_Food_01 | **41** Adv_Food_02 | **25** WIP_Box02 | **26** WIP_DoubleBoxes02 | **27** WIP_DoubleBoxes01 | **40** WIP_TowerBoxes01_hard | **★4** HoriHangerStack_hard |
 |  |  |  | **21** Food05_hard_modded | **20** Food06_hard_double | **12** Food03_hard | **22** WIP_BoxEasy01 | **23** WIP_BadLevel | **24** WIP_Box01 | **39** WIP_Box03 |  |
-| **1** Start_02 | **2** Start_01 | **3** Start_03 | **4** Start_05 | **10** Food01_hard | **11** Food02_hard | FINAL **52** FinalLevel |  | **37** WIP_Teleport03_easy | **38** WIP_teleport02 |  |
+| **1** Start_02 | **2** Start_01 | **3** Start_03 | **4** Start_05 | **10** Food01_hard | **11** Food02_hard | **Final** FinalLevel |  | **37** WIP_Teleport03_easy | **38** WIP_teleport02 |  |
 | **0** Tutorial |  | **5** Start_04 | **6** Start_06 |  |  | **18** Double06 |  | **36** Teleporter01 | **35** Teleporter04_Food_hard |  |
-|  |  | ★**57** WIP_Hook_hard | **7** Double07 | **9** Double02 | **13** Double03 | **14** Double05 | **30** Wip_TeleporterTutorial01 | **33** Teleporter01_food | **34** TeleporterBox_02 | ★**61** Teleporter02_Hard |
+|  |  | **★1** WIP_Hook_hard | **7** Double07 | **9** Double02 | **13** Double03 | **14** Double05 | **30** Wip_TeleporterTutorial01 | **33** Teleporter01_food | **34** TeleporterBox_02 | **★5** Teleporter02_Hard |
 |  |  |  | **8** TwoBirdBridge_easy | **15** Double01 | **16** Triple01 | **17** Double04 | **31** Wip_TeleporterTutorial02 | **32** TeleporterBox_01 |  |  |
-|  |  |  |  | **19** Food07_hard |  | ★**62** WIP_Elevator_hard |  |  |  |  |
+|  |  |  |  | **19** Food07_hard |  | **★6** WIP_Elevator_hard |  |  |  |  |

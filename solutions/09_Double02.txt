@@ -1,0 +1,5 @@
+Level: 9 (37)
+🟥 🠉 🠊 🠊  🟦 🠈  🟥 🠉 🠈 🠈 🠉  🟦 🠉 🠉 🠉  🟥 🠈 🠉 🠉  🟦 🠉 🠊 🠉 🠉 🠈 🠈 🠈 🠉 🠊 🠉 🠉 🠊
+🟥 🠉 🠊 🠉 🠉 🠊 🠊  🟦 🠉 🠉 🠉 🠉 🠉
+
+# Double02: 37 moves, shortest, proven by bfs (629644 states)

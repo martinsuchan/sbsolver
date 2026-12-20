@@ -1,0 +1,5 @@
+Level: 22 (45)
+🠊 🠊 🠉 🠊 🠊 🠊 🠊 🠋 🠈 🠉 🠉 🠈 🠈 🠈 🠈 🠋 🠋 🠊 🠊 🠉 🠊 🠊 🠉 🠈 🠈 🠋 🠈 🠈 🠉 🠉 🠊 🠊
+🠉 🠈 🠈 🠉 🠈 🠈 🠉 🠉 🠊 🠊 🠉 🠉 🠉
+
+# WIP_BoxEasy01: 45 moves, shortest, proven by bfs (827 states)

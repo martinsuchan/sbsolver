@@ -1,4 +1,0 @@
-# WIP_Hook_hard: 84 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-star1.txt, archive marks it not proven minimal (?)
-# snakes: 1 = Snake02, 2 = Snake03, 3 = Snake01
-# archive colours: red = 3, blue = 2, green = 1
-3URRD2LUU3L1U3LUU1RUULUULU2RULUL1RR3RUUU1UUL3RRRUUURUUULLLULLLUUULLD1LLLULL2LLL3DDLLL1LLLLD2LLLL3U2L3UL

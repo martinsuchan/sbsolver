@@ -1,0 +1,6 @@
+Level: 39 (53)
+🠉 🠈 🠈 🠋 🠋 🠊 🠉 🠊 🠊 🠊 🠋 🠋 🠈 🠉 🠈 🠈 🠉 🠊 🠊 🠋 🠈 🠈 🠈 🠉 🠊 🠊 🠊 🠋 🠊 🠉 🠉 🠈 🠈
+🠉 🠊 🠊 🠉 🠈 🠉 🠉 🠉 🠉 🠊 🠊 🠉 🠉 🠉 🠉 🠊 🠊 🠊 🠉 🠉
+
+# WIP_Box03: 53 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-39.txt

@@ -5,6 +5,7 @@
 //! never towards `proven` or `bound`.
 //!
 //! Columns, as in the Fish Fillets solver's results.csv:
+//! - `no`: what the game calls the level, "20", "★1" or "Final" ([`level_label`]).
 //! - `best`, `bestSource`: the shortest known solution from any source and who
 //!   holds it (`ours`, a reference, or both).
 //! - `our`: our shortest; `proven`: BFS showed that nothing shorter exists.
@@ -16,18 +17,19 @@ use crate::moves;
 use crate::search::SearchResult;
 use crate::sheet::{self, Kind, Table, Value};
 use std::collections::{BTreeMap, HashMap};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// Reference solution sets: (name in `bestSource`, folder under `solutions/`).
 pub const REFERENCES: &[(&str, &str)] = &[("breadbox", "breadbox")];
 
 const COLUMNS: &[&str] = &[
-    "level", "world", "snakes", "fruits", "boxes", "portals", "best", "bestSource", "our", "proven", "bound",
+    "no", "level", "world", "snakes", "fruits", "boxes", "portals", "best", "bestSource", "our", "proven", "bound",
     "bfsStates", "bfsSeconds", "status", "recorded",
 ];
 
 #[derive(Clone, Default, Debug)]
 pub struct Row {
+    pub no: String,
     pub level: String,
     pub world: String,
     pub snakes: String,
@@ -48,6 +50,7 @@ pub struct Row {
 impl Row {
     fn field(&mut self, name: &str) -> Option<&mut String> {
         Some(match name {
+            "no" => &mut self.no,
             "level" => &mut self.level,
             "world" => &mut self.world,
             "snakes" => &mut self.snakes,
@@ -106,15 +109,14 @@ pub fn read(root: &Path) -> BTreeMap<String, Row> {
 pub fn references(root: &Path) -> HashMap<String, Vec<(&'static str, u64)>> {
     let mut out: HashMap<String, Vec<(&'static str, u64)>> = HashMap::new();
     for &(source, dir) in REFERENCES {
-        let Ok(rd) = std::fs::read_dir(root.join("solutions").join(dir)) else { continue };
-        for e in rd.flatten() {
-            let path = e.path();
-            if path.extension().is_none_or(|x| x != "txt") {
+        for name in crate::level_names(root) {
+            let path = solution_path(root, dir, &name);
+            if !path.is_file() {
                 continue;
             }
-            let name = path.file_stem().unwrap().to_string_lossy().to_string();
-            if let Ok(m) = read_solution(&path).and_then(|s| moves::parse(&s)) {
-                out.entry(name).or_default().push((source, m.len() as u64));
+            match crate::load_level(root, &name).and_then(|lv| read_solution(&lv, &path)) {
+                Ok(m) => out.entry(name).or_default().push((source, m.len() as u64)),
+                Err(e) => eprintln!("warning: {}: {e}", path.display()),
             }
         }
     }
@@ -143,6 +145,16 @@ fn refresh(rows: &mut BTreeMap<String, Row>, refs: &HashMap<String, Vec<(&'stati
     }
 }
 
+/// Fills every derived column, `no` included.
+fn prepare(root: &Path, rows: &mut BTreeMap<String, Row>) {
+    refresh(rows, &references(root));
+    for (name, number) in crate::level_index(root) {
+        if let (Some(row), Some(n)) = (rows.get_mut(&name), number) {
+            row.no = level_label(n).1;
+        }
+    }
+}
+
 fn today() -> String {
     // Days since the Unix epoch to a civil date (no external crates).
     let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
@@ -162,31 +174,50 @@ fn secs(s: f64) -> String {
     format!("{s:.2}")
 }
 
-/// Text of a solution file: comment lines, then the move string.
-pub fn solution_text(lv: &Level, sol: &[moves::Move], note: &str) -> String {
-    let names: Vec<String> = lv.snakes.iter().enumerate().map(|(i, s)| format!("{} = {}", i + 1, s.name)).collect();
-    format!(
-        "# {}: {} moves, {note}\n# snakes: {}\n{}\n",
-        lv.name,
-        sol.len(),
-        names.join(", "),
-        moves::format(sol, lv.snakes.len())
-    )
+/// What the game calls a level, for file names and for people: ("20", "20"),
+/// ("star1", "★1") for number 57, ("final", "Final") for 52 (docs/005).
+pub fn level_label(number: i32) -> (String, String) {
+    match number {
+        52 => ("final".into(), "Final".into()),
+        57..=62 => (format!("star{}", number - 56), format!("★{}", number - 56)),
+        n => (format!("{n:02}"), n.to_string()),
+    }
 }
 
-/// Move string from a solution file (comment lines skipped).
-pub fn read_solution(path: &Path) -> Result<String, String> {
+fn number_of(root: &Path, level: &str) -> Option<i32> {
+    crate::level_index(root).into_iter().find(|e| e.0 == level).and_then(|e| e.1)
+}
+
+/// File of a level's solution, e.g. `solutions/20_Food06_hard_double.txt`. `dir` is
+/// empty for ours, else a folder of [`REFERENCES`].
+pub fn solution_path(root: &Path, dir: &str, level: &str) -> PathBuf {
+    let file = match number_of(root, level) {
+        Some(n) => format!("{}_{level}.txt", level_label(n).0),
+        None => format!("{level}.txt"),
+    };
+    root.join("solutions").join(dir).join(file)
+}
+
+/// Text of a solution file: `Level: 20 (50)` and the arrows, as in the Breadbox
+/// archive, then a comment with the scene name and how the solution was found.
+pub fn solution_text(root: &Path, lv: &Level, sol: &[moves::Move], note: &str) -> String {
+    let label = number_of(root, &lv.name).map_or(lv.name.clone(), |n| level_label(n).1);
+    format!("Level: {label} ({0})\n{1}\n\n# {2}: {0} moves, {note}\n", sol.len(), moves::format_arrows(lv, sol), lv.name)
+}
+
+/// Moves from a solution file (the `Level:` line and comments skipped).
+pub fn read_solution(lv: &Level, path: &Path) -> Result<Vec<moves::Move>, String> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    Ok(text.lines().filter(|l| !l.trim_start().starts_with('#')).collect::<Vec<_>>().join(""))
+    let lines: Vec<&str> = text.lines().filter(|l| !l.starts_with('#') && !l.starts_with("Level:")).collect();
+    moves::parse_for(lv, &lines.join("\n"))
 }
 
 /// Length of the shortest saved solution of a level, ours or a reference, that
 /// replays to a win.
 pub fn known_length(root: &Path, lv: &Level) -> Option<u32> {
-    let file = format!("{}.txt", lv.name);
     let dirs = std::iter::once("").chain(REFERENCES.iter().map(|r| r.1));
     dirs.filter_map(|dir| {
-        let moves = moves::parse(&read_solution(&root.join("solutions").join(dir).join(&file)).ok()?).ok()?;
+        let moves = read_solution(lv, &solution_path(root, dir, &lv.name)).ok()?;
         moves::replay(lv, &moves).ok().filter(|r| r.won).map(|_| moves.len() as u32)
     })
     .min()
@@ -228,8 +259,7 @@ pub fn record(root: &Path, lv: &Level, res: &SearchResult) -> Result<String, Str
     row.fruits = lv.fruits.len().to_string();
     row.boxes = lv.boxes.len().to_string();
     row.portals = lv.portals.len().to_string();
-    let sol_dir = root.join("solutions");
-    std::fs::create_dir_all(&sol_dir).map_err(|e| e.to_string())?;
+    std::fs::create_dir_all(root.join("solutions")).map_err(|e| e.to_string())?;
     let mut changes = Vec::new();
 
     let old_bound = Row::num(&row.bound);
@@ -251,7 +281,7 @@ pub fn record(root: &Path, lv: &Level, res: &SearchResult) -> Result<String, Str
             } else {
                 format!("shortest known, not proven ({}, {} states)", method(res), res.states)
             };
-            std::fs::write(sol_dir.join(format!("{}.txt", lv.name)), solution_text(lv, sol, &note)).map_err(|e| e.to_string())?;
+            std::fs::write(solution_path(root, "", &lv.name), solution_text(root, lv, sol, &note)).map_err(|e| e.to_string())?;
             changes.push(format!("our = {len}"));
         }
         if res.proven {
@@ -295,7 +325,7 @@ pub fn record(root: &Path, lv: &Level, res: &SearchResult) -> Result<String, Str
 /// Writes results.csv and its views, results.md and results.xlsx, after
 /// refreshing the derived columns. A workbook open in Excel is only a warning.
 pub fn write(root: &Path, rows: &mut BTreeMap<String, Row>) -> Result<(), String> {
-    refresh(rows, &references(root));
+    prepare(root, rows);
     let order = crate::level_names(root);
     let mut sorted: Vec<&Row> = order.iter().filter_map(|n| rows.get(n)).collect();
     sorted.extend(rows.values().filter(|r| !order.contains(&r.level)));
@@ -308,9 +338,8 @@ pub fn write(root: &Path, rows: &mut BTreeMap<String, Row>) -> Result<(), String
     let docs = root.join("docs");
     std::fs::create_dir_all(&docs).map_err(|e| e.to_string())?;
     std::fs::write(docs.join("results.csv"), csv).map_err(|e| e.to_string())?;
-    let numbers: HashMap<String, i32> = crate::level_index(root).into_iter().filter_map(|(n, num)| num.map(|x| (n, x))).collect();
-    std::fs::write(docs.join("results.md"), markdown(&sorted, order.len(), &numbers)).map_err(|e| e.to_string())?;
-    if let Some(warning) = sheet::try_write(&docs.join("results.xlsx"), &[workbook_table(&sorted, &numbers)]) {
+    std::fs::write(docs.join("results.md"), markdown(&sorted, order.len())).map_err(|e| e.to_string())?;
+    if let Some(warning) = sheet::try_write(&docs.join("results.xlsx"), &[workbook_table(&sorted)]) {
         eprintln!("warning: {warning}");
     }
     Ok(())
@@ -319,11 +348,10 @@ pub fn write(root: &Path, rows: &mut BTreeMap<String, Row>) -> Result<(), String
 /// The workbook's bytes for the current record (what `write` saves as results.xlsx).
 pub fn workbook_bytes(root: &Path) -> Vec<u8> {
     let mut rows = read(root);
-    refresh(&mut rows, &references(root));
+    prepare(root, &mut rows);
     let order = crate::level_names(root);
     let sorted: Vec<&Row> = order.iter().filter_map(|n| rows.get(n)).collect();
-    let numbers: HashMap<String, i32> = crate::level_index(root).into_iter().filter_map(|(n, num)| num.map(|x| (n, x))).collect();
-    sheet::write(&[workbook_table(&sorted, &numbers)])
+    sheet::write(&[workbook_table(&sorted)])
 }
 
 /// Whether our solution is as short as the best known one.
@@ -342,7 +370,7 @@ fn summary(rows: &[&Row], n_levels: usize) -> String {
     )
 }
 
-fn markdown(rows: &[&Row], n_levels: usize, numbers: &HashMap<String, i32>) -> String {
+fn markdown(rows: &[&Row], n_levels: usize) -> String {
     let mut s = String::new();
     s.push_str("# Results\n\nGenerated from `results.csv` by `sbsolve`; do not edit by hand.\n\n");
     s.push_str(&summary(rows, n_levels));
@@ -350,15 +378,15 @@ fn markdown(rows: &[&Row], n_levels: usize, numbers: &HashMap<String, i32>) -> S
         "\n\n*Best* is the shortest known solution from any source, and *Source* says who holds it \
          (`ours`, or a reference set under `solutions/`, e.g. `breadbox`: docs/008). *Our* is our \
          shortest, and *Proven* says whether breadth-first search showed that nothing shorter exists. \
+         *No.* is the level's number in the game, ★1 to ★6 for the star levels. \
          *Bound* is how far BFS got: no solution is shorter. Moves count snake steps only; \
          switching snakes is free.\n\n",
     );
     s.push_str("| No. | Level | World | Snakes | Fruit | Boxes | Portals | Best | Source | Our | Proven | Bound | BFS states | BFS s | Status |\n");
     s.push_str("|--:|---|---|--:|--:|--:|--:|--:|---|--:|:-:|--:|--:|--:|---|\n");
     for r in rows {
-        let no = numbers.get(&r.level).map(|n| n.to_string()).unwrap_or_default();
         let cells = [
-            no.as_str(),
+            r.no.as_str(),
             &r.level,
             &r.world,
             &r.snakes,
@@ -440,7 +468,7 @@ const PROVEN_COLUMN: usize = 10;
 /// The results as a worksheet. `our` is green where it is as short as the
 /// best known solution, `proven` where BFS proved it. `bound %` is the bound as
 /// a share of the best known length: 100 % means that length is proven minimal.
-fn workbook_table<'a>(rows: &[&'a Row], numbers: &HashMap<String, i32>) -> Table<'a> {
+fn workbook_table<'a>(rows: &[&'a Row]) -> Table<'a> {
     let int = |s: &str| Row::num(s).map(|v| Value::Int(v as i64));
     let text = |s: &str| (!s.is_empty()).then(|| Value::Text(s.to_string()));
     let values = rows
@@ -451,7 +479,7 @@ fn workbook_table<'a>(rows: &[&'a Row], numbers: &HashMap<String, i32>) -> Table
                 _ => None,
             };
             vec![
-                numbers.get(&r.level).map(|&n| Value::Int(n as i64)),
+                int(&r.no).or_else(|| text(&r.no)), // "★1" stays text
                 text(&r.level),
                 text(&r.world),
                 int(&r.snakes),

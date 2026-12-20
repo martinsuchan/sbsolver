@@ -1,3 +1,0 @@
-# Start_05: 30 moves, shortest, proven by bfs (370 states)
-# snakes: 1 = Snake02
-ULLDDRRRDDLDLLURRURUULLUURRRUU

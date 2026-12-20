@@ -1,0 +1,6 @@
+Level: 32 (21)
+🟥 🠉  🟦 🠋 🠈 🠈  🟥 🠊 🠉 🠊 🠊 🠊 🠊 🠉 🠈 🠈 🠈 🠉  🟦 🠈 🠈  🟥 🠉
+🟦 🠈 🠉 🠉
+
+# TeleporterBox_01: 21 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-32.txt

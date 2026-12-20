@@ -1,3 +1,0 @@
-# HoriHangerStack_hard: 40 moves, shortest, proven by bfs (157397846 states)
-# snakes: 1 = Snake01, 2 = Snake02
-2UR1UL2R1UURR2ULURUURURRRRRULLL1UURULLLL2U1L2ULUU

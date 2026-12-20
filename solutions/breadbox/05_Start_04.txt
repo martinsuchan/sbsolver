@@ -1,0 +1,5 @@
+Level: 5 (24)
+🠉 🠉 🠈 🠉 🠊 🠉 🠊 🠉 🠊 🠊 🠉 🠉 🠈 🠈 🠈 🠋 🠈 🠈 🠉 🠉 🠉 🠊 🠊 🠊
+
+# Start_04: 24 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-5.txt

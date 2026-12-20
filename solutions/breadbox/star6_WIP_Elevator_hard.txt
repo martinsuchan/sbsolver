@@ -1,0 +1,9 @@
+Level: ★6 (90)
+🟦 🠉 🠊 🠉 🠈  🟩 🠉 🠊 🠉 🠉  🟥 🠉 🠊 🠊 🠊  🟦 🠈 🠈  🟥 🠉 🠉 🠊
+🟦 🠉  🟩 🠈 🠈 🠈 🠋 🠊 🠊 🠊 🠊 🠊 🠊 🠉 🠉 🠈 🠈 🠈  🟦 🠉  🟩 🠈 🠉 🠈 🠈 🠉
+🟥 🠉 🠊 🠊 🠉 🠈 🠋 🠊  🟩 🠊 🠊 🠊 🠊 🠉 🠉 🠊  🟥 🠊  🟦 🠊 🠊 🠉 🠊
+🟥 🠉 🠉 🠈 🠉  🟦 🠊 🠊 🠉 🠉 🠈  🟥 🠉 🠊 🠉 🠊 🠊 🠉 🠉 🠈 🠉 🠉 🠈 🠈
+🟦 🠈 🠈 🠉 🠉 🠈  🟥 🠈 🠈 🠉 🠉 🠊 🠉
+
+# WIP_Elevator_hard: 90 moves, archive marks it not proven minimal (?)
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-star6.txt

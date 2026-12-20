@@ -1,0 +1,5 @@
+Level: 14 (24)
+🟥 🠊  🟦 🠊  🟥 🠉 🠈 🠉  🟦 🠋 🠈  🟥 🠊 🠉 🠉 🠊  🟦 🠈 🠈  🟥 🠉 🠈 🠈 🠈  🟦 🠈 🠈  🟥 🠉
+🟦 🠈 🠉 🠈  🟥 🠉
+
+# Double05: 24 moves, shortest, proven by bfs (620 states)

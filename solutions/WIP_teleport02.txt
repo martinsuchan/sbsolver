@@ -1,3 +1,0 @@
-# WIP_teleport02: 28 moves, shortest, proven by bfs (134729 states)
-# snakes: 1 = Snake01, 2 = Snake02
-1UUU2LDL1L2LLULL1URRUUUR2U1R2U1D2RUURR

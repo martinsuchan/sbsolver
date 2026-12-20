@@ -1,0 +1,5 @@
+Level: 41 (34)
+🟦 🠊  🟩 🠈 🠈 🠈 🠉 🠉 🠈  🟦 🠊 🠋 🠈 🠈  🟩 🠈 🠋 🠊  🟦 🠉  🟩 🠋  🟦 🠊 🠊 🠉 🠊  🟩 🠈  🟦 🠋
+🟩 🠈  🟦 🠊 🠊 🠊  🟩 🠈  🟦 🠉 🠈 🠈 🠉 🠉 🠉 🠉
+
+# Adv_Food_02: 34 moves, shortest, proven by bfs (34764 states)

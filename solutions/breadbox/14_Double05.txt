@@ -1,0 +1,6 @@
+Level: 14 (24)
+🟥 🠊  🟦 🠊  🟥 🠉 🠈 🠉  🟦 🠋 🠈  🟥 🠊 🠉 🠉 🠊  🟦 🠈 🠈  🟥 🠉 🠈 🠈 🠈
+🟦 🠈 🠈 🠈 🠈  🟥 🠉 🠉 🠈
+
+# Double05: 24 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-14.txt

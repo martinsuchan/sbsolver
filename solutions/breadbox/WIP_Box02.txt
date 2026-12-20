@@ -1,4 +1,0 @@
-# WIP_Box02: 35 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-25.txt, proven minimal by the archive
-# snakes: 1 = Snake03, 2 = Snake02
-# archive colours: blue = 1, green = 2
-1UL2RR1URU2RRRUU1LU2URUL1UR2LUU1D2U1LUL2RUUU1L2LU

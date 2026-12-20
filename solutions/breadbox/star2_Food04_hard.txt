@@ -1,0 +1,6 @@
+Level: ★2 (60)
+🠈 🠉 🠈 🠈 🠈 🠉 🠉 🠈 🠈 🠋 🠋 🠈 🠋 🠋 🠊 🠋 🠋 🠊 🠊 🠊 🠊 🠉 🠉 🠊 🠉 🠉 🠈 🠉 🠉 🠈 🠈 🠈 🠈
+🠋 🠋 🠈 🠋 🠋 🠊 🠋 🠋 🠊 🠊 🠉 🠉 🠈 🠉 🠉 🠊 🠊 🠋 🠋 🠊 🠊 🠉 🠊 🠊 🠊 🠊 🠊
+
+# Food04_hard: 60 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-star2.txt

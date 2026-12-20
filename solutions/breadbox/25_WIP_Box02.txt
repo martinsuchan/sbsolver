@@ -1,0 +1,7 @@
+Level: 25 (35)
+🟦 🠉 🠈  🟩 🠊 🠊  🟦 🠉 🠊 🠉  🟩 🠊 🠊 🠊 🠉 🠉  🟦 🠈 🠉  🟩 🠉 🠊 🠉 🠈
+🟦 🠉 🠊  🟩 🠈 🠉 🠉  🟦 🠋  🟩 🠉  🟦 🠈 🠉 🠈  🟩 🠊 🠉 🠉 🠉  🟦 🠈
+🟩 🠈 🠉
+
+# WIP_Box02: 35 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-25.txt

@@ -1,4 +1,0 @@
-# Wip_TeleporterTutorial02: 8 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-31.txt, proven minimal by the archive
-# snakes: 1 = Snake02
-# archive colours: single snake
-LLLULLLL

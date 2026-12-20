@@ -1,0 +1,7 @@
+Level: 28 (49)
+🟩 🠉 🠊  🟦 🠉 🠈 🠉 🠉  🟩 🠉 🠉  🟦 🠈  🟩 🠈 🠈 🠉  🟦 🠉 🠉 🠈  🟩 🠉 🠉 🠈 🠈 🠋 🠊
+🟦 🠉  🟩 🠊  🟦 🠈 🠈 🠉 🠊 🠋  🟩 🠋 🠊 🠋 🠊 🠉  🟦 🠊 🠊 🠊  🟩 🠉 🠉 🠊 🠉 🠈 🠉 🠈
+🟦 🠉 🠈  🟩 🠉 🠉 🠉 🠉
+
+# BoxTrap01: 49 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-28.txt

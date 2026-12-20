@@ -1,4 +1,0 @@
-# WIP_Elevator_hard: 90 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-star6.txt, archive marks it not proven minimal (?)
-# snakes: 1 = Snake01, 2 = Snake02, 3 = Snake03
-# archive colours: red = 1, blue = 3, green = 2
-3URUL2URUU1URRR3LL1UUR3U2LLLDRRRRRRUULLL3U2LULLU1URRULDR2RRRRUUR1R3RRUR1UULU3RRUUL1URURRUULUULL3LLUUL1LLUURU

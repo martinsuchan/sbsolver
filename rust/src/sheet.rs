@@ -116,7 +116,9 @@ fn sheet(table: &Table, selected: bool) -> String {
             let Some(value) = &row[c] else { continue };
             let cell = format!("{}{row_number}", column_name(c));
             let green = (table.green)(r, c);
-            match column.1 {
+            // A word in a number column stays text.
+            let kind = if matches!(value, Value::Text(_)) { Kind::Text } else { column.1 };
+            match kind {
                 Kind::Text => append_text(&mut xml, &cell, &text_of(value), if green { STYLE_GREEN_TEXT } else { STYLE_TEXT }),
                 Kind::Integer => append_number(&mut xml, &cell, &text_of(value), if green { STYLE_GREEN } else { STYLE_INTEGER }),
                 Kind::Decimal => append_number(&mut xml, &cell, &text_of(value), STYLE_DECIMAL),

@@ -22,6 +22,9 @@ Each archive file is a header `Level: <label> (<moves>)` and a stream of arrows
 snakebird changes. Level `N` is our level `N`, `star K` is our level `56+K`, and
 `final` is FinalLevel (52), as in docs/005 and docs/006.
 
+*Corrected in docs/014:* the colours do follow the game's snakes, the files are now named
+by level number and copied as they are, and the importer no longer guesses colours.
+
 The archive's colours do not follow the game's snake colours. For example, red is
 our snake 3 in WIP_Hook_hard. The importer tries every assignment of colours to
 our snake numbers and replays each one with `sbsolve verify --moves`. Exactly one

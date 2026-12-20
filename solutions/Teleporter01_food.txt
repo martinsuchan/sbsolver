@@ -1,3 +1,0 @@
-# Teleporter01_food: 42 moves, shortest, proven by bfs (598 states)
-# snakes: 1 = Snake02
-LLLLURRDDLLULLUUULLUURRRRRDLDDLLULLLLLUUUR

@@ -1,0 +1,5 @@
+Level: 23 (53)
+🠊 🠉 🠊 🠊 🠉 🠉 🠈 🠈 🠋 🠈 🠋 🠋 🠊 🠊 🠉 🠉 🠊 🠉 🠉 🠈 🠋 🠈 🠋 🠋 🠋 🠊 🠊 🠋 🠋 🠋 🠊 🠊
+🠊 🠋 🠋 🠋 🠋 🠈 🠉 🠉 🠈 🠈 🠈 🠋 🠋 🠋 🠈 🠈 🠉 🠉 🠉 🠉 🠉
+
+# WIP_BadLevel: 53 moves, shortest, proven by bfs (4661867 states)

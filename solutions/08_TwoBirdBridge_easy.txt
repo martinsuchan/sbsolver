@@ -1,0 +1,5 @@
+Level: 8 (29)
+🟥 🠊 🠊 🠊  🟩 🠉 🠊  🟥 🠊  🟩 🠊  🟥 🠊  🟩 🠉 🠊  🟥 🠋 🠊  🟩 🠊 🠊  🟥 🠉  🟩 🠊 🠊  🟥 🠉 🠉 🠉
+🟩 🠊 🠊 🠊  🟥 🠊 🠊 🠊 🠊  🟩 🠉 🠊
+
+# TwoBirdBridge_easy: 29 moves, shortest, proven by bfs (97128 states)

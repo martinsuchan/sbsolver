@@ -1,0 +1,6 @@
+Level: 23 (53)
+🠊 🠉 🠊 🠊 🠉 🠉 🠈 🠈 🠈 🠋 🠋 🠋 🠊 🠊 🠉 🠉 🠊 🠉 🠉 🠈 🠈 🠋 🠋 🠋 🠋 🠊 🠊 🠋 🠋 🠋 🠊 🠊 🠊
+🠊 🠋 🠋 🠋 🠈 🠈 🠉 🠈 🠈 🠈 🠋 🠋 🠋 🠈 🠈 🠉 🠉 🠉 🠉 🠉
+
+# WIP_BadLevel: 53 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-23.txt

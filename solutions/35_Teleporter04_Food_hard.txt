@@ -1,0 +1,4 @@
+Level: 35 (29)
+🠉 🠊 🠊 🠊 🠉 🠉 🠉 🠈 🠈 🠋 🠋 🠋 🠋 🠊 🠊 🠋 🠋 🠈 🠈 🠈 🠉 🠉 🠊 🠊 🠉 🠈 🠈 🠈 🠋
+
+# Teleporter04_Food_hard: 29 moves, shortest, proven by bfs (469 states)

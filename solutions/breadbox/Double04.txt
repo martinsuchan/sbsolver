@@ -1,4 +1,0 @@
-# Double04: 68 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-17.txt, proven minimal by the archive
-# snakes: 1 = Snake02, 2 = Snake01
-# archive colours: red = 2, green = 1
-2U1URRDDL2R1UUUL2ULLLL1DDLLLU2LL1LL2LURRRRDRRRULLLU1LURRRRRRUURDDLLLDDDL2R1UURUR

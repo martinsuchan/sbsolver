@@ -1,0 +1,5 @@
+Level: 15 (34)
+🟥 🠉 🠉 🠈 🠉 🠈 🠉  🟩 🠉 🠉 🠈 🠉 🠉 🠊 🠊 🠊  🟥 🠊 🠉 🠉  🟩 🠊  🟥 🠉 🠊 🠊 🠊 🠉 🠊
+🟩 🠊 🠊 🠉 🠊  🟥 🠉 🠉  🟩 🠊 🠉 🠊 🠊
+
+# Double01: 34 moves, shortest, proven by bfs (127718 states)

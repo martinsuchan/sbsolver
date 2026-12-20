@@ -1,0 +1,5 @@
+Level: 21 (39)
+🠉 🠊 🠊 🠉 🠉 🠈 🠋 🠈 🠈 🠉 🠉 🠊 🠊 🠉 🠉 🠈 🠈 🠉 🠈 🠉 🠊 🠊 🠋 🠊 🠋 🠋 🠈 🠈 🠉 🠉 🠉 🠊
+🠉 🠉 🠈 🠉 🠉 🠉 🠊
+
+# Food05_hard_modded: 39 moves, shortest, proven by bfs (5397 states)

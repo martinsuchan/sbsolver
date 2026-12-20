@@ -2,21 +2,20 @@
 
 The archive (https://www.muppetlabs.com/~breadbox/snakeboard/) has one file per
 level: a header "Level: <label> (<moves>)" and a stream of arrows, with a coloured
-square wherever the active snakebird changes. Its colours do not follow the
-game's snake colours, so for each level this tries every assignment of colours to
-our snake numbers and keeps the one that replays to a win in our simulator
-(`sbsolve verify --moves`). Exactly one assignment must win.
+square wherever the active snakebird changes. Our solution files use the same format
+(docs/014), so the text is copied as it is, with a comment that names its source.
+Every solution must replay to a win in our simulator (`sbsolve verify --moves`).
 
-Writes solutions/breadbox/<Scene>.txt and prints a summary table (docs/008).
+Writes solutions/breadbox/<label>_<Scene>.txt and prints a summary table (docs/008).
 
-Usage (download index.html and the level-*.txt files into one folder first):
+Usage (download the index page as index.html and the level-*.txt files into one
+folder first, and build sbsolve):
 
     python -I tools/import_breadbox.py <download-dir>
 
 Then refresh the `best` column and the views: `sbsolve results` (docs/009).
 """
 
-import itertools
 import json
 import re
 import subprocess
@@ -28,8 +27,8 @@ EXE = ROOT / "rust" / "target" / "release" / "sbsolve.exe"
 OUT = ROOT / "solutions" / "breadbox"
 URL = "https://www.muppetlabs.com/~breadbox/snakeboard/"
 
-ARROWS = {"\U0001F808": "L", "\U0001F809": "U", "\U0001F80A": "R", "\U0001F80B": "D"}
-COLOURS = {"\U0001F7E5": "red", "\U0001F7E6": "blue", "\U0001F7E9": "green"}
+ARROWS = "\U0001F808\U0001F809\U0001F80A\U0001F80B"
+SQUARES = "\U0001F7E5\U0001F7E6\U0001F7E9"
 
 
 def level_number(label: str) -> int:
@@ -47,13 +46,8 @@ def unproven_files(index_html: str) -> set[str]:
     return {f for f, mark in rows if "?" in mark}
 
 
-def snakes(scene: str) -> list[str]:
-    out = subprocess.run([str(EXE), "show", scene], capture_output=True, text=True, check=True).stdout
-    return re.findall(r"snake \d+ = (\S+)", out)
-
-
 def verify(scene: str, moves: str) -> bool:
-    r = subprocess.run([str(EXE), "verify", scene, "--moves", moves], capture_output=True, text=True)
+    r = subprocess.run([str(EXE), "verify", scene, "--moves", moves], capture_output=True)
     return r.returncode == 0
 
 
@@ -64,44 +58,34 @@ def main() -> None:
     unproven = unproven_files((src / "index.html").read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
-    for path in sorted(src.glob("level-*.txt")):
-        text = path.read_text(encoding="utf-8")
-        head, body = text.split("\n", 1)
-        m = re.match(r"Level: (.+) \((\d+)\)", head.strip())
-        stated = int(m.group(2))
+    for path in src.glob("level-*.txt"):
+        lines = [line.rstrip() for line in path.read_text(encoding="utf-8").strip().splitlines()]
+        stated = int(re.fullmatch(r"Level: .+ \((\d+)\)", lines[0]).group(1))
         label = path.stem[len("level-"):]
         num = level_number(label)
         scene = scene_of[num]
-        names = snakes(scene)
-        toks = body.split()
-        bad = [t for t in toks if t not in ARROWS and t not in COLOURS]
+        body = "\n".join(lines[1:])
+        bad = set(body) - set(ARROWS + SQUARES + " \n")
         assert not bad, f"{path.name}: unknown glyphs {bad}"
-        arrows = sum(t in ARROWS for t in toks)
-        used = [c for c in COLOURS if c in toks]
-        wins = []
-        for perm in itertools.permutations(range(1, len(names) + 1), len(used)):
-            colour_to = dict(zip(used, perm))
-            moves = "".join(ARROWS.get(t) or str(colour_to[t]) for t in toks)
-            if verify(scene, moves):
-                wins.append((colour_to, moves))
-        assert len(wins) == 1, f"{path.name} ({scene}): {len(wins)} colour assignments win"
-        colour_to, moves = wins[0]
+        arrows = sum(c in ARROWS for c in body)
+        assert arrows == stated, f"{path.name}: states {stated} moves, has {arrows}"
+        assert verify(scene, body), f"{path.name} ({scene}): does not replay to a win"
         proven = path.name not in unproven
         status = "proven minimal by the archive" if proven else "archive marks it not proven minimal (?)"
-        colours = ", ".join(f"{COLOURS[c]} = {n}" for c, n in colour_to.items()) or "single snake"
-        snake_list = ", ".join(f"{i + 1} = {n}" for i, n in enumerate(names))
-        (OUT / f"{scene}.txt").write_text(
-            f"# {scene}: {arrows} moves, Breadbox archive {URL}{path.name}, {status}\n"
-            f"# snakes: {snake_list}\n"
-            f"# archive colours: {colours}\n"
-            f"{moves}\n",
+        # As results::solution_path names it: two digits, so that the files sort.
+        prefix = label.zfill(2) if label.isdigit() else label
+        (OUT / f"{prefix}_{scene}.txt").write_text(
+            f"{lines[0]}\n{body}\n\n"
+            f"# {scene}: {arrows} moves, {status}\n"
+            f"# by Brian Raiter, {URL}{path.name}\n",
             encoding="utf-8",
+            newline="\n",
         )
-        rows.append((num, scene, stated, arrows, proven))
-    print("| No. | Level | Archive | Arrows | Archive proven |")
-    print("|--:|---|--:|--:|:-:|")
-    for num, scene, stated, arrows, proven in sorted(rows):
-        print(f"| {num} | {scene} | {stated} | {arrows} | {'yes' if proven else 'no'} |")
+        rows.append((num, scene, arrows, proven))
+    print("| No. | Level | Moves | Archive proven |")
+    print("|--:|---|--:|:-:|")
+    for num, scene, arrows, proven in sorted(rows):
+        print(f"| {num} | {scene} | {arrows} | {'yes' if proven else 'no'} |")
     print(f"{len(rows)} levels imported to {OUT}")
 
 

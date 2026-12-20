@@ -1,0 +1,5 @@
+Level: 10 (33)
+🠉 🠊 🠉 🠉 🠉 🠊 🠊 🠊 🠊 🠉 🠈 🠈 🠈 🠈 🠉 🠉 🠉 🠈 🠈 🠈 🠈 🠈 🠈 🠉 🠊 🠉 🠊 🠊 🠊 🠊 🠉 🠉 🠉
+
+# Food01_hard: 33 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-10.txt

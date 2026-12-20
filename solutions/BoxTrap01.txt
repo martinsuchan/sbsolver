@@ -1,3 +1,0 @@
-# BoxTrap01: 49 moves, shortest, proven by bfs (532011 states)
-# snakes: 1 = Snake03, 2 = Snake02
-2UR1ULUU2UU1LUU2LLU1L2UULLDR1ULL2R1URD2DRDR1RR2U1RU2UURUL1L2ULUUUU

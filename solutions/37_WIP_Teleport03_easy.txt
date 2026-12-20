@@ -1,0 +1,4 @@
+Level: 37 (16)
+🟥 🠉 🠉  🟩 🠉  🟥 🠈 🠉  🟩 🠊 🠉 🠊 🠊 🠊 🠊 🠊  🟥 🠊 🠊 🠊 🠊
+
+# WIP_Teleport03_easy: 16 moves, shortest, proven by bfs (3505 states)

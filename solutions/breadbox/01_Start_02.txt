@@ -1,0 +1,5 @@
+Level: 1 (16)
+🠉 🠈 🠉 🠈 🠈 🠉 🠊 🠊 🠊 🠊 🠉 🠉 🠉 🠈 🠉 🠉
+
+# Start_02: 16 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-1.txt

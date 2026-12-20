@@ -1,0 +1,4 @@
+Level: 5 (24)
+🠉 🠉 🠈 🠉 🠊 🠉 🠊 🠉 🠊 🠊 🠉 🠉 🠈 🠈 🠋 🠈 🠈 🠉 🠈 🠉 🠉 🠊 🠊 🠊
+
+# Start_04: 24 moves, shortest, proven by bfs (292 states)

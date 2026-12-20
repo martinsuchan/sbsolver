@@ -1,0 +1,6 @@
+Level: 7 (43)
+🟩 🠉 🠉 🠊  🟦 🠈 🠉  🟩 🠉 🠈 🠈 🠈  🟦 🠉 🠉 🠈 🠈 🠈 🠈 🠈 🠉 🠈  🟩 🠉 🠉 🠈 🠉 🠈
+🟦 🠉 🠉  🟩 🠈  🟦 🠊 🠊 🠊 🠉 🠊  🟩 🠉 🠉 🠊 🠉 🠊 🠊 🠊 🠋  🟦 🠉 🠊 🠊 🠊
+
+# Double07: 43 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-7.txt

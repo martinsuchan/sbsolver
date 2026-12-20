@@ -1,0 +1,7 @@
+Level: 42 (42)
+🟥 🠉 🠈  🟩 🠉  🟥 🠈 🠈  🟩 🠊 🠉  🟥 🠉 🠊 🠊  🟩 🠈 🠉 🠊 🠋 🠈 🠈
+🟥 🠋  🟩 🠈 🠈 🠉 🠈 🠉 🠊 🠋 🠊 🠊 🠊  🟥 🠊 🠊  🟩 🠋  🟥 🠉  🟩 🠊 🠊 🠊
+🟥 🠉 🠊 🠊  🟩 🠉  🟥 🠊 🠊 🠊 🠉
+
+# Adv_Food_01: 42 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-42.txt

@@ -3,7 +3,7 @@
 //! solutions/breadbox/, docs/008) replays to a win with the length its header states.
 //! Tests that need the game's levels are skipped until those are extracted (README).
 
-use sbsolve::moves;
+use sbsolve::{moves, results};
 use sbsolve::physics::{Outcome, Sim, State};
 
 #[test]
@@ -42,24 +42,53 @@ fn saved_solutions_replay_to_a_win() {
             if path.extension().is_none_or(|x| x != "txt") {
                 continue;
             }
-            let name = path.file_stem().unwrap().to_string_lossy().to_string();
-            let lv = sbsolve::load_level(&root, &name).unwrap();
-            let text = std::fs::read_to_string(&path).unwrap();
+            // 20_Food06_hard_double.txt -> Food06_hard_double
+            let stem = path.file_stem().unwrap().to_string_lossy().to_string();
+            let name = stem.split_once('_').unwrap_or_else(|| panic!("{stem}: no level number")).1;
+            let lv = sbsolve::load_level(&root, name).unwrap();
+            let ours = dir == sol;
+            let expected = results::solution_path(&root, if ours { "" } else { "breadbox" }, name);
+            assert_eq!(path.file_name(), expected.file_name());
+            let text = std::fs::read_to_string(&path).unwrap().replace("\r\n", "\n");
             let header_len: usize = text
                 .lines()
                 .next()
-                .and_then(|l| l.split(": ").nth(1))
-                .and_then(|l| l.split(' ').next())
+                .and_then(|l| l.strip_prefix("Level: "))
+                .and_then(|l| l.split_once(" (").unwrap().1.strip_suffix(')'))
                 .and_then(|n| n.parse().ok())
                 .unwrap_or_else(|| panic!("{}: no length in header", path.display()));
-            let mv = moves::parse(&sbsolve::results::read_solution(&path).unwrap()).unwrap();
+            let mv = results::read_solution(&lv, &path).unwrap();
             assert_eq!(mv.len(), header_len, "{}", path.display());
+            if ours {
+                // As `sbsolve solve` writes it.
+                let note = text.trim_end().rsplit_once(" moves, ").unwrap().1;
+                assert_eq!(text, results::solution_text(&root, &lv, &mv, note), "{}", path.display());
+            }
             let r = moves::replay(&lv, &mv).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
             assert!(r.won, "{}: does not win", path.display());
             checked += 1;
         }
     }
     eprintln!("{checked} solution files replayed");
+}
+
+#[test]
+fn arrows_and_squares_name_the_snake_by_its_colour() {
+    let Some(root) = sbsolve::root_with_levels() else { return };
+    // Snake 1 is Snake02 (green), snake 2 is Snake03 (blue).
+    let lv = sbsolve::load_level(&root, "Food06_hard_double").unwrap();
+    let mv = moves::parse("1RU2LD1R").unwrap();
+    let text = "🟩 🠊 🠉  🟦 🠈 🠋  🟩 🠊";
+    assert_eq!(moves::format_arrows(&lv, &mv), text);
+    assert_eq!(moves::parse_for(&lv, text).unwrap(), mv);
+    assert!(moves::parse_for(&lv, "🟥 🠊").unwrap_err().contains("no 🟥 snake"));
+    // A run moves to the next line whole; one longer than a line is split, and its
+    // second line has no square.
+    let long = moves::parse(&format!("1{}2{}", "R".repeat(20), "L".repeat(40))).unwrap();
+    let text = moves::format_arrows(&lv, &long);
+    let glyphs: Vec<usize> = text.lines().map(|l| l.split_whitespace().count()).collect();
+    assert_eq!(glyphs, [21, 32, 9]);
+    assert_eq!(moves::parse_for(&lv, &text).unwrap(), long);
 }
 
 /// `solve --bound auto` relies on it.
@@ -99,4 +128,9 @@ fn the_workbook_opens_and_lists_every_level() {
     for name in sbsolve::level_names(&root) {
         assert!(xml.contains(&format!(">{name}<")), "{name} missing from the workbook");
     }
+    // Star levels carry the game's label, as text in a column of numbers.
+    assert!(xml.contains("t=\"inlineStr\"><is><t xml:space=\"preserve\">★1</t>"));
+    let record = results::read(&root);
+    let no = |level: &str| record[level].no.as_str();
+    assert_eq!([no("Food06_hard_double"), no("WIP_Hook_hard"), no("WIP_Elevator_hard"), no("FinalLevel")], ["20", "★1", "★6", "Final"]);
 }

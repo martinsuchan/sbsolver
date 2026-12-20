@@ -1,0 +1,4 @@
+Level: 30 (15)
+🠈 🠈 🠉 🠊 🠊 🠊 🠉 🠉 🠈 🠉 🠊 🠉 🠉 🠊 🠉
+
+# Wip_TeleporterTutorial01: 15 moves, shortest, proven by bfs (210 states)

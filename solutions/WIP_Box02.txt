@@ -1,3 +1,0 @@
-# WIP_Box02: 35 moves, shortest, proven by bfs (1140915 states)
-# snakes: 1 = Snake03, 2 = Snake02
-1UL2RR1URU2RRRUU1LU2URUL1UR2LUU1D2U1LUL2RUU1L2ULU

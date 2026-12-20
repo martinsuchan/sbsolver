@@ -1,0 +1,5 @@
+Level: 29 (45)
+🟥 🠈 🠈 🠈  🟦 🠈 🠋 🠈 🠉 🠉  🟥 🠋 🠊  🟦 🠊 🠋 🠈  🟥 🠊 🠉 🠉 🠊  🟦 🠉 🠈 🠉 🠉 🠈 🠈
+🟥 🠊 🠉 🠉 🠊 🠉  🟦 🠉  🟥 🠉 🠊 🠉  🟦 🠊 🠉 🠊  🟥 🠉 🠊  🟦 🠊  🟥 🠉 🠉 🠉 🠊 🠉 🠉 🠈
+
+# BoxStacking01_easy: 45 moves, shortest, proven by bfs (75999713 states)

@@ -1,0 +1,5 @@
+Level: 35 (29)
+🠉 🠊 🠊 🠊 🠉 🠉 🠉 🠈 🠈 🠈 🠈 🠋 🠊 🠊 🠊 🠋 🠋 🠈 🠈 🠈 🠉 🠉 🠊 🠊 🠉 🠈 🠈 🠈 🠋
+
+# Teleporter04_Food_hard: 29 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-35.txt

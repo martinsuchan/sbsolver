@@ -1,4 +1,0 @@
-# TwoBirdBridge_easy: 29 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-8.txt, proven minimal by the archive
-# snakes: 1 = Snake01, 2 = Snake02
-# archive colours: red = 1, green = 2
-2URRR1RRRRRDR2URRRR1UU2RRR1UURRRR2RU

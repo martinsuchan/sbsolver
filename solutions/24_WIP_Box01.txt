@@ -1,0 +1,4 @@
+Level: 24 (26)
+🟥 🠈 🠉 🠉 🠊 🠉  🟦 🠉 🠈  🟥 🠉 🠈 🠈 🠉 🠉  🟦 🠋 🠈 🠉 🠉  🟥 🠊 🠊 🠉 🠉 🠊  🟦 🠊 🠊 🠉 🠊 🠊
+
+# WIP_Box01: 26 moves, shortest, proven by bfs (48903 states)

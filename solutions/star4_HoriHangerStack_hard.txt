@@ -1,0 +1,5 @@
+Level: ★4 (40)
+🟩 🠉 🠊  🟥 🠉 🠈  🟩 🠊  🟥 🠉 🠉 🠊 🠊  🟩 🠉 🠈 🠉 🠊 🠉 🠉 🠊 🠉 🠊 🠊 🠊 🠊 🠊 🠉 🠈 🠈 🠈
+🟥 🠉 🠉 🠊 🠉 🠈 🠈 🠈 🠈  🟩 🠉  🟥 🠈  🟩 🠉 🠈 🠉 🠉
+
+# HoriHangerStack_hard: 40 moves, shortest, proven by bfs (157397846 states)

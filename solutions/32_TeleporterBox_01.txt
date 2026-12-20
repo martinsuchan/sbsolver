@@ -1,0 +1,4 @@
+Level: 32 (21)
+🟥 🠉  🟦 🠋 🠈 🠈  🟥 🠊 🠉 🠊 🠊 🠊 🠊 🠉 🠈 🠈 🠈 🠉  🟦 🠈 🠈  🟥 🠉  🟦 🠈 🠉 🠉
+
+# TeleporterBox_01: 21 moves, shortest, proven by bfs (2893 states)

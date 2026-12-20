@@ -1,0 +1,5 @@
+Level: 25 (35)
+🟦 🠉 🠈  🟩 🠊 🠊  🟦 🠉 🠊 🠉  🟩 🠊 🠊 🠊 🠉 🠉  🟦 🠈 🠉  🟩 🠉 🠊 🠉 🠈  🟦 🠉 🠊  🟩 🠈 🠉 🠉
+🟦 🠋  🟩 🠉  🟦 🠈 🠉 🠈  🟩 🠊 🠉 🠉  🟦 🠈  🟩 🠉 🠈 🠉
+
+# WIP_Box02: 35 moves, shortest, proven by bfs (1140915 states)

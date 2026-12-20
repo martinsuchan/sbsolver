@@ -1,0 +1,8 @@
+Level: 45 (77)
+🟥 🠊 🠊 🠉 🠊 🠊 🠉 🠉 🠉  🟦 🠉 🠉  🟥 🠈 🠉 🠈 🠈 🠈 🠉 🠊 🠉 🠉 🠊 🠊
+🟦 🠊  🟥 🠉 🠈 🠈 🠋 🠋 🠊 🠊 🠉 🠊 🠊 🠋 🠋 🠋 🠈 🠈 🠈 🠋 🠋 🠋 🠋 🠋
+🟦 🠉  🟥 🠊  🟦 🠈 🠉 🠈  🟥 🠉 🠉 🠉 🠉 🠈 🠉 🠉 🠉 🠉 🠊  🟦 🠉 🠊 🠋 🠈
+🟥 🠊  🟦 🠉  🟥 🠊 🠋 🠊 🠉 🠉 🠉  🟦 🠉 🠊 🠉 🠉 🠊 🠊  🟥 🠊
+
+# Adv_Food_Boxes: 77 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-45.txt

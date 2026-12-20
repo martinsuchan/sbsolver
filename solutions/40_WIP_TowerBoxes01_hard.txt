@@ -1,0 +1,6 @@
+Level: 40 (49)
+🟩 🠉  🟦 🠉 🠈 🠈 🠈 🠈 🠉 🠈 🠉 🠊  🟩 🠉 🠊 🠊 🠉 🠉  🟦 🠊  🟩 🠉 🠈  🟦 🠊  🟩 🠉 🠊 🠊 🠉 🠈 🠈
+🟦 🠉 🠉  🟩 🠈 🠉 🠉 🠉 🠊  🟦 🠉 🠈 🠈 🠉  🟩 🠊  🟦 🠉  🟩 🠊  🟦 🠊 🠉  🟩 🠋
+🟦 🠊 🠊 🠊 🠊 🠊 🠊 🠊
+
+# WIP_TowerBoxes01_hard: 49 moves, shortest, proven by bfs (33199635 states)

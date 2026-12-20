@@ -1,3 +1,0 @@
-# Food01_hard: 33 moves, shortest, proven by bfs (1597 states)
-# snakes: 1 = Snake01
-URUUURRRRULLLLUUULLLLLULURRRRUUUR

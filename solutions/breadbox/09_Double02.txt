@@ -1,0 +1,6 @@
+Level: 9 (37)
+🟥 🠉 🠊  🟦 🠈  🟥 🠊 🠉 🠈 🠈 🠉  🟦 🠉 🠉 🠉  🟥 🠈  🟦 🠉 🠊 🠉 🠉 🠈 🠈 🠈 🠉 🠊 🠉 🠉 🠊
+🟥 🠉 🠉 🠉 🠊 🠉 🠉 🠊 🠊  🟦 🠉 🠉 🠉 🠉 🠉
+
+# Double02: 37 moves, proven minimal by the archive
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-9.txt

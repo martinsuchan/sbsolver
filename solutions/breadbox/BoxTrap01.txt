@@ -1,4 +1,0 @@
-# BoxTrap01: 49 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-28.txt, proven minimal by the archive
-# snakes: 1 = Snake03, 2 = Snake02
-# archive colours: blue = 1, green = 2
-2UR1ULUU2UU1L2LLU1UUL2UULLDR1U2R1LLURD2DRDRU1RRR2UURULUL1UL2UUUU

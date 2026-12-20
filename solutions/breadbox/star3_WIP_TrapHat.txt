@@ -1,0 +1,8 @@
+Level: ★3 (63)
+🟦 🠊 🠊  🟩 🠉  🟦 🠉 🠉  🟥 🠈 🠋  🟩 🠊  🟦 🠊  🟩 🠉  🟥 🠈  🟦 🠉 🠊 🠊
+🟩 🠈 🠈  🟦 🠋  🟥 🠋  🟦 🠈 🠈 🠈 🠈 🠈 🠈  🟥 🠋 🠊 🠉  🟦 🠈  🟩 🠈
+🟥 🠉 🠉  🟩 🠈  🟦 🠈  🟩 🠈  🟦 🠈  🟥 🠈 🠈 🠈 🠈 🠈 🠉 🠉 🠊 🠉 🠉 🠊 🠊
+🟩 🠉 🠈  🟥 🠉 🠈 🠉  🟩 🠈  🟦 🠉 🠉 🠈 🠉  🟩 🠈 🠈 🠈 🠉 🠈  🟦 🠉
+
+# WIP_TrapHat: 63 moves, archive marks it not proven minimal (?)
+# by Brian Raiter, https://www.muppetlabs.com/~breadbox/snakeboard/level-star3.txt

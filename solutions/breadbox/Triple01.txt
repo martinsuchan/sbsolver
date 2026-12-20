@@ -1,4 +1,0 @@
-# Triple01: 65 moves, Breadbox archive https://www.muppetlabs.com/~breadbox/snakeboard/level-16.txt, proven minimal by the archive
-# snakes: 1 = Snake03, 2 = Snake01, 3 = Snake02
-# archive colours: red = 2, blue = 1, green = 3
-1L3RU2URRRDDRRU3UL2ULLLUURDRRDDLLLDLLU1UURR3LUL2URRU1UUL2RRRUULLU1URRR2URUUUU
