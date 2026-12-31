@@ -1,0 +1,4 @@
+Level: 1 (12)
+🠊 🠊 🠊 🠊 🠊 🠊 🠉 🠊 🠊 🠉 🠊 🠊
+
+# Tutorial: 12 moves, shortest, proven by compact (121 states)

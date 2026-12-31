@@ -1,23 +1,33 @@
-//! BFS node counts and solution lengths, pinned (tests-data/bfs-baseline.csv).
+//! BFS node counts and solution lengths, pinned (tests-data/<game>/bfs-baseline.csv).
 //! The store grows in the same order whatever the thread count, so the counts
 //! are exact; a change means the rules or the search changed. Accept a
 //! deliberate change with UPDATE_BASELINE=1 and review the CSV diff.
 //! `unmerged` is the count with merging off (docs/010): it changes only if the
 //! rules do.
 
+use sbsolve::Game;
 use sbsolve::search::{self, Limits};
 
 #[test]
-fn bfs_counts_match_the_baseline() {
-    let Some(root) = sbsolve::root_with_levels() else { return };
-    let path = root.join("tests-data").join("bfs-baseline.csv");
+fn bfs_counts_match_the_baseline_snakebird() {
+    counts_match_the_baseline(Game::Snakebird);
+}
+
+#[test]
+fn bfs_counts_match_the_baseline_primer() {
+    counts_match_the_baseline(Game::Primer);
+}
+
+fn counts_match_the_baseline(game: Game) {
+    let Some(corpus) = sbsolve::with_levels(game) else { return };
+    let path = corpus.dir("tests-data").join("bfs-baseline.csv");
     let text = std::fs::read_to_string(&path).unwrap();
     let update = std::env::var("UPDATE_BASELINE").is_ok_and(|v| v == "1");
     let mut out = String::from("level;states;moves;unmerged\n");
     let mut diffs = Vec::new();
     for line in text.lines().skip(1).filter(|l| !l.trim().is_empty()) {
         let f: Vec<&str> = line.split(';').collect();
-        let lv = sbsolve::load_level(&root, f[0]).unwrap();
+        let lv = corpus.load(f[0]).unwrap();
         for threads in [1, 4] {
             let limits = Limits { threads, ..Limits::default() };
             let r = search::bfs(&lv, &limits).unwrap();
@@ -45,8 +55,8 @@ fn bfs_counts_match_the_baseline() {
 /// crosses hundreds of block boundaries and must still match the baseline.
 #[test]
 fn bfs_counts_do_not_depend_on_the_block_size() {
-    let Some(root) = sbsolve::root_with_levels() else { return };
-    let lv = sbsolve::load_level(&root, "Double07").unwrap();
+    let Some(corpus) = sbsolve::with_levels(Game::Snakebird) else { return };
+    let lv = corpus.load("Double07").unwrap();
     let small = search::bfs(&lv, &Limits { block_bytes: 512, ..Limits::default() }).unwrap();
     let big = search::bfs(&lv, &Limits::default()).unwrap();
     assert_eq!((small.states, small.solution.as_ref().map(|s| s.len())), (big.states, big.solution.as_ref().map(|s| s.len())));

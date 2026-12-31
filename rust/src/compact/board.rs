@@ -1,5 +1,5 @@
-//! The rules of `physics::Sim`, worked in place, for levels without fruit and
-//! portals (docs/013). `Sim` stays the reference: `tests/compact.rs` compares the
+//! The rules of `physics::Sim`, worked in place, for levels without portals
+//! (docs/013, fruit: docs/016). `Sim` stays the reference: `tests/compact.rs` compares the
 //! two move by move.
 //!
 //! `Sim::step` copies the state and stamps every object onto its grid for each
@@ -29,6 +29,11 @@ pub struct Board<'a> {
     state: Pos,
     /// After `Moved` or `Won`: the state the move led to.
     pub next: Pos,
+    /// Those of the phase being worked on: the state's, or once a snake has eaten the
+    /// next one's. `cells` and `stamp` take states of that phase only.
+    flags: &'a [u8],
+    kind_of: &'a [usize; MAX_OBJECTS],
+    goal: u16,
     pushable: u32,
     /// In `state`: the objects there, those resting on something static, and what
     /// else each one stands on.
@@ -67,12 +72,17 @@ fn spread(mut held: u32, on: &[u32; MAX_OBJECTS], alive: u32) -> u32 {
 
 impl<'a> Board<'a> {
     pub fn new(p: &'a Places) -> Board<'a> {
-        let pushable = (0..p.objects).filter(|&i| p.kinds[p.kind_of[i]].pushable).fold(0, |m, i| m | 1 << i);
+        // Snakes can be pushed whatever their length, and the boxes never change slots.
+        let start = &p.phases[0];
+        let pushable = (0..p.objects).filter(|&i| p.kinds[start.kind_of[i]].pushable).fold(0, |m, i| m | 1 << i);
         Board {
             p,
-            occ: vec![0; p.flags.len()],
+            occ: vec![0; start.flags.len()],
             state: Pos::EMPTY,
             next: Pos::EMPTY,
+            flags: &start.flags,
+            kind_of: &start.kind_of,
+            goal: start.goal,
             pushable,
             alive: 0,
             grounded: 0,
@@ -89,7 +99,7 @@ impl<'a> Board<'a> {
         if place.cell == GONE {
             return (out, 0);
         }
-        let k = &self.p.kinds[self.p.kind_of[id]];
+        let k = &self.p.kinds[self.kind_of[id]];
         for (c, &o) in out.iter_mut().zip(&k.offsets[place.links as usize]) {
             *c = place.cell.wrapping_add_signed(o);
         }
@@ -107,11 +117,11 @@ impl<'a> Board<'a> {
     /// What these cells of object `id` stand on: something static, and which others.
     #[inline(always)]
     fn under(&self, id: usize, cells: &[u16]) -> (bool, u32) {
-        let hold = if id < self.p.snakes { flag::WALL } else { flag::WALL | flag::SPIKE };
+        let hold = if id < self.p.snakes { flag::WALL | flag::FRUIT } else { flag::WALL | flag::SPIKE | flag::FRUIT };
         let (mut f, mut on) = (0, 0);
         for &c in cells {
             let below = c as usize - self.p.w as usize;
-            f |= self.p.flags[below];
+            f |= self.flags[below];
             let o = self.occ[below];
             if o != 0 && o as usize != id + 1 {
                 on |= 1 << (o - 1);
@@ -126,6 +136,7 @@ impl<'a> Board<'a> {
         for id in 0..self.p.objects {
             self.stamp(&old, id, 0);
         }
+        self.enter(s.phase);
         for id in 0..self.p.objects {
             self.stamp(s, id, id as u8 + 1);
         }
@@ -135,11 +146,18 @@ impl<'a> Board<'a> {
             let (cells, n) = self.cells(s, id);
             if n != 0 {
                 let (held, on) = self.under(id, &cells[..n]);
+                let held = held || (id < self.p.snakes && s.at[id] == self.goal);
                 self.alive |= 1 << id;
                 self.grounded |= u32::from(held) << id;
                 self.on[id] = on;
             }
         }
+    }
+
+    #[inline(always)]
+    fn enter(&mut self, phase: u16) {
+        let ph = &self.p.phases[phase as usize];
+        (self.flags, self.kind_of, self.goal) = (&ph.flags, &ph.kind_of, ph.goal);
     }
 
     /// Moves the snake in slot `k` one cell in direction `d` (`Dir` order) and
@@ -155,19 +173,22 @@ impl<'a> Board<'a> {
         let target = (head as i32 + off) as usize;
         let me = k as u8 + 1;
         let there = self.occ[target];
-        let f = p.flags[target];
+        let f = self.flags[target];
         if f & (flag::WALL | flag::SPIKE | flag::DEAD | flag::BORDER) != 0 || there == me {
             self.bounds_hits += u64::from(f & flag::BORDER != 0);
             return Outcome::Refused;
         }
-        let kind = &p.kinds[p.kind_of[k]];
+        if f & flag::FRUIT != 0 {
+            return self.eat(k, d, target);
+        }
+        let kind = &p.kinds[self.kind_of[k]];
         let (body, n) = self.cells(&self.state, k);
         let tail = body[n - 1] as usize;
         let mask = (kind.offsets.len() - 1) as u16;
         self.next = self.state;
         self.next.at[k] = target as u16;
         self.next.links[k] = ((self.state.links[k] << 2) | (d ^ 1) as u16) & mask;
-        let mut entering = if target == p.goal as usize { Some((k, d < 2)) } else { None };
+        let mut entering = if target == self.goal as usize { Some((k, d < 2)) } else { None };
 
         if there == 0 {
             // Nothing is pushed. Only the snake's own support can change, and that of
@@ -192,8 +213,8 @@ impl<'a> Board<'a> {
             let (cells, m) = self.cells(&self.state, id);
             for &c in &cells[..m] {
                 let to = (c as i32 + off) as usize;
-                let f = p.flags[to];
-                if f & (flag::WALL | flag::SPIKE | flag::BORDER) != 0 {
+                let f = self.flags[to];
+                if f & (flag::WALL | flag::SPIKE | flag::BORDER | flag::FRUIT) != 0 {
                     self.bounds_hits += u64::from(f & flag::BORDER != 0);
                     return Outcome::Refused;
                 }
@@ -229,11 +250,36 @@ impl<'a> Board<'a> {
             self.next.at[id] = (self.next.at[id] as i32 + off) as u16;
             let next = self.next;
             self.stamp(&next, id, id as u8 + 1);
-            if id < p.snakes && next.at[id] == p.goal {
+            if id < p.snakes && next.at[id] == self.goal {
                 entering = Some((id, d < 2));
             }
         }
         self.settle(entering, pushed | 1 << k)
+    }
+
+    /// The snake in slot `k` eats the fruit in the free cell `target`: its head moves
+    /// there and its tail stays. That leads to another phase, where the snake may have
+    /// another slot, and with the last fruit gone the goal opens. A head already in
+    /// the goal then hangs there; only entering it makes a snake leave.
+    fn eat(&mut self, k: usize, d: usize, target: usize) -> Outcome {
+        let p = self.p;
+        let old = self.state;
+        let meal = p.meal(&old, k, target);
+        let slot = meal.slot as usize;
+        let mut s = old;
+        s.phase = meal.phase;
+        s.at.swap(k, slot);
+        s.links.swap(k, slot);
+        s.at[slot] = target as u16;
+        s.links[slot] = (old.links[k] << 2) | (d ^ 1) as u16;
+        self.stamp(&old, k, 0);
+        self.stamp(&old, slot, 0);
+        self.enter(meal.phase);
+        for id in [k, slot] {
+            self.stamp(&s, id, id as u8 + 1);
+        }
+        self.next = s;
+        self.settle(None, 1 << k | 1 << slot)
     }
 
     /// For a move that pushes nothing: whether every object is still supported.
@@ -246,7 +292,7 @@ impl<'a> Board<'a> {
         // The new body is the target cell and the old body without its tail.
         let (held, mut on_k) = self.under(k, &body[..body.len() - 1]);
         let below = target - w;
-        let held = held || self.p.flags[below] & flag::WALL != 0;
+        let held = held || self.flags[below] & (flag::WALL | flag::FRUIT) != 0;
         let o = self.occ[below];
         if o != 0 && o != me {
             on_k |= 1 << (o - 1);
@@ -280,7 +326,8 @@ impl<'a> Board<'a> {
 
     /// Goal exits and gravity until nothing changes. `entering` is the snake whose
     /// head has reached the goal and whether it came vertically. `moved` are the
-    /// objects whose cells on the grid differ from `state`; afterwards they go back.
+    /// objects whose cells on the grid differ from `state`; afterwards they go back,
+    /// and so does the phase.
     fn settle(&mut self, mut entering: Option<(usize, bool)>, mut moved: u32) -> Outcome {
         let p = self.p;
         let mut s = self.next;
@@ -302,7 +349,7 @@ impl<'a> Board<'a> {
                 alive |= 1 << id;
                 let (ground, others) = self.under(id, &cells[..n]);
                 // The open goal holds a snake by its head.
-                let hangs = id < p.snakes && s.at[id] == p.goal;
+                let hangs = id < p.snakes && s.at[id] == self.goal;
                 held |= u32::from(ground || hangs) << id;
                 on[id] = others;
             }
@@ -321,7 +368,7 @@ impl<'a> Board<'a> {
                 let id = pop(&mut falling);
                 moved |= 1 << id;
                 let (cells, n) = self.cells(&s, id);
-                if cells[..n].iter().any(|&c| p.flags[c as usize] & flag::DEAD != 0) {
+                if cells[..n].iter().any(|&c| self.flags[c as usize] & flag::DEAD != 0) {
                     dead |= id < p.snakes;
                     if dead {
                         break;
@@ -345,8 +392,8 @@ impl<'a> Board<'a> {
                 self.stamp(&s, id, id as u8 + 1);
                 if id < p.snakes {
                     let (cells, n) = self.cells(&s, id);
-                    dead |= cells[..n].iter().any(|&c| p.flags[c as usize] & flag::SPIKE != 0);
-                    if s.at[id] == p.goal && entering.is_none() {
+                    dead |= cells[..n].iter().any(|&c| self.flags[c as usize] & flag::SPIKE != 0);
+                    if s.at[id] == self.goal && entering.is_none() {
                         entering = Some((id, true));
                     }
                 }
@@ -361,6 +408,9 @@ impl<'a> Board<'a> {
             self.stamp(&s, pop(&mut rest), 0);
         }
         let old = self.state;
+        if s.phase != old.phase {
+            self.enter(old.phase);
+        }
         let mut rest = moved;
         while rest != 0 {
             let id = pop(&mut rest);
@@ -368,8 +418,13 @@ impl<'a> Board<'a> {
         }
         self.next = s;
         if dead {
-            Outcome::Dead
-        } else if s.at[..p.snakes].iter().all(|&h| h == GONE) {
+            return Outcome::Dead;
+        }
+        let gone = s.at[..p.snakes].iter().filter(|&&h| h == GONE).count();
+        if gone > 0 {
+            self.next = p.reseat(&s);
+        }
+        if gone == p.snakes {
             Outcome::Won
         } else {
             Outcome::Moved

@@ -358,7 +358,7 @@ impl Visited {
     pub fn insert(&self, p: &Places, s: &Pos) -> bool {
         match self.common.ids(p, s) {
             Some(ids) => {
-                let key = self.common.key(&ids);
+                let key = self.common.key(s.phase, &ids);
                 self.insert_common(p, key, self.main.home(key))
             }
             None => self.insert_wide(self.full_key(p, s)),
@@ -367,7 +367,7 @@ impl Visited {
 
     pub fn full_key(&self, p: &Places, s: &Pos) -> u64 {
         match self.full.ids(p, s) {
-            Some(ids) => self.full.key(&ids),
+            Some(ids) => self.full.key(s.phase, &ids),
             None => outside(),
         }
     }

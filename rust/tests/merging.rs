@@ -1,5 +1,6 @@
 //! Merging interchangeable objects (docs/010) must change no answer.
 
+use sbsolve::Game;
 use sbsolve::key::Codec;
 use sbsolve::level::Dir;
 use sbsolve::moves;
@@ -11,7 +12,10 @@ use sbsolve::search::{self, Limits};
 /// the same outcomes as the concrete one, slot for snake.
 #[test]
 fn the_rules_do_not_see_which_twin_is_which() {
-    let Some(root) = sbsolve::root_with_levels() else { return };
+    let corpora = sbsolve::all_with_levels();
+    if corpora.is_empty() {
+        return;
+    }
     let mut rng = 0x9E37_79B9_7F4A_7C15u64;
     let mut random = move |n: usize| {
         rng ^= rng << 13;
@@ -20,8 +24,8 @@ fn the_rules_do_not_see_which_twin_is_which() {
         (rng % n as u64) as usize
     };
     let (mut merged_levels, mut renumbered) = (0, 0u64);
-    for name in sbsolve::level_names(&root) {
-        let lv = sbsolve::load_level(&root, &name).unwrap();
+    for (corpus, name) in corpora.iter().flat_map(|c| c.level_names().into_iter().map(move |n| (c, n))) {
+        let lv = corpus.load(&name).unwrap();
         let codec = Codec::new(&lv, true);
         assert!(lv.portals.is_empty() || codec.symmetry() == 1, "{name}");
         if codec.symmetry() == 1 {
@@ -76,9 +80,9 @@ fn the_rules_do_not_see_which_twin_is_which() {
 /// BFS stops at the first win, somewhere inside the last layer.
 #[test]
 fn merging_keeps_the_shortest_length() {
-    let Some(root) = sbsolve::root_with_levels() else { return };
+    let Some(corpus) = sbsolve::with_levels(Game::Snakebird) else { return };
     for name in ["Double07", "Adv_Food_01", "Adv_Food_02", "Adv_Food_Trap", "BoxTrap01", "WIP_Box02"] {
-        let lv = sbsolve::load_level(&root, name).unwrap();
+        let lv = corpus.load(name).unwrap();
         let on = search::bfs(&lv, &Limits::default()).unwrap();
         let off = search::bfs(&lv, &Limits { merge: false, ..Limits::default() }).unwrap();
         let (a, b) = (on.solution.unwrap(), off.solution.unwrap());

@@ -1,11 +1,12 @@
-//! The game itself as the oracle: when Snakebird is quit mid-level it stores every
+//! The games themselves as the oracle: when one is quit mid-level it stores every
 //! board state of that level in SavesDir/main.sav (tools/decode_save.py turns
-//! it into tests-data/saves/*.json). For each consecutive pair of recorded
+//! it into tests-data/<game>/saves/*.json). For each consecutive pair of recorded
 //! states, some single move in our simulation must lead from the first to the
 //! second; a state where a snake vanished without reaching the goal is the
 //! game's record of a fatal move (it saves the board, then undoes the move).
 //! The saves are the game's data and stay local, so without them this is skipped.
 
+use sbsolve::{Corpus, Game};
 use sbsolve::level::{Cell, Dir, Level};
 use sbsolve::physics::{Outcome, Sim, State};
 use serde::Deserialize;
@@ -65,8 +66,8 @@ fn our_view(lv: &Level, st: &State) -> View {
     v
 }
 
-fn saves() -> Vec<PathBuf> {
-    let dir = sbsolve::repo_root().join("tests-data").join("saves");
+fn saves(corpus: &Corpus) -> Vec<PathBuf> {
+    let dir = corpus.dir("tests-data").join("saves");
     let mut v: Vec<PathBuf> = std::fs::read_dir(dir)
         .map(|rd| rd.filter_map(|e| e.ok().map(|e| e.path())).filter(|p| p.extension().is_some_and(|x| x == "json")).collect())
         .unwrap_or_default();
@@ -75,17 +76,26 @@ fn saves() -> Vec<PathBuf> {
 }
 
 #[test]
-fn recorded_game_states_follow_from_single_moves() {
-    let Some(root) = sbsolve::root_with_levels() else { return };
-    let files = saves();
+fn recorded_game_states_follow_from_single_moves_snakebird() {
+    follow_from_single_moves(Game::Snakebird);
+}
+
+#[test]
+fn recorded_game_states_follow_from_single_moves_primer() {
+    follow_from_single_moves(Game::Primer);
+}
+
+fn follow_from_single_moves(game: Game) {
+    let Some(corpus) = sbsolve::with_levels(game) else { return };
+    let files = saves(&corpus);
     if files.is_empty() {
-        eprintln!("SKIPPED: no recorded saves in tests-data/saves (docs/002, Adding oracle fixtures)");
+        eprintln!("SKIPPED: no recorded saves in tests-data/{}/saves (docs/002, Adding oracle fixtures)", game.key());
         return;
     }
     let mut checked = 0;
     for path in files {
         let save: Save = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
-        let lv = sbsolve::load_level(&root, &save.level).unwrap();
+        let lv = corpus.load(&save.level).unwrap();
         let mut sim = Sim::new(&lv);
         let init = sim.initial_state().unwrap();
         let name = path.file_name().unwrap().to_string_lossy().to_string();

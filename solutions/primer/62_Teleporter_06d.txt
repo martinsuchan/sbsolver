@@ -1,0 +1,4 @@
+Level: 62 (9)
+🠈 🠈 🠉 🠉 🠊 🠊 🠉 🠉 🠊
+
+# Teleporter_06d: 9 moves, shortest, proven by bfs (1004 states)

@@ -1,17 +1,18 @@
-//! Results record: `docs/results.csv` (one row per level, `;`-separated) and its
-//! two views, `docs/results.md` and `docs/results.xlsx`, rewritten on every save.
-//! Our shortest solutions go to `solutions/`. Reference solutions from elsewhere
-//! live in `solutions/<source>/` ([`REFERENCES`]). They count towards `best`,
+//! Results record of a game: `docs/<game>/results.csv` (one row per level, `;`-separated)
+//! and its two views, `results.md` and `results.xlsx`, rewritten on every save.
+//! Our shortest solutions go to `solutions/<game>/`. Reference solutions from elsewhere
+//! live in `solutions/<game>/<source>/` ([`REFERENCES`]). They count towards `best`,
 //! never towards `proven` or `bound`.
 //!
 //! Columns, as in the Fish Fillets solver's results.csv:
-//! - `no`: what the game calls the level, "20", "★1" or "Final" ([`level_label`]).
+//! - `no`: what the game calls the level, "20", "★1" or "Final" (`corpus::Entry::label`).
 //! - `best`, `bestSource`: the shortest known solution from any source and who
 //!   holds it (`ours`, a reference, or both).
 //! - `our`: our shortest; `proven`: BFS showed that nothing shorter exists.
 //! - `bound`: how far BFS has got. No solution has fewer moves. It equals `our`
 //!   once proven.
 
+use crate::corpus::Corpus;
 use crate::level::Level;
 use crate::moves;
 use crate::search::SearchResult;
@@ -19,7 +20,7 @@ use crate::sheet::{self, Kind, Table, Value};
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 
-/// Reference solution sets: (name in `bestSource`, folder under `solutions/`).
+/// Reference solution sets: (name in `bestSource`, folder under `solutions/<game>/`).
 pub const REFERENCES: &[(&str, &str)] = &[("breadbox", "breadbox")];
 
 const COLUMNS: &[&str] = &[
@@ -82,9 +83,9 @@ impl Row {
 
 /// Reads the record. Columns are matched by header name and unknown ones are
 /// dropped, so older files still read. Before docs/009, `best` held our own shortest, which is now `our`.
-pub fn read(root: &Path) -> BTreeMap<String, Row> {
+pub fn read(corpus: &Corpus) -> BTreeMap<String, Row> {
     let mut rows = BTreeMap::new();
-    let Ok(text) = std::fs::read_to_string(root.join("docs").join("results.csv")) else { return rows };
+    let Ok(text) = std::fs::read_to_string(corpus.dir("docs").join("results.csv")) else { return rows };
     let mut lines = text.lines();
     let Some(header) = lines.next() else { return rows };
     let mut names: Vec<&str> = header.trim_start_matches('\u{feff}').split(';').collect();
@@ -106,15 +107,15 @@ pub fn read(root: &Path) -> BTreeMap<String, Row> {
 }
 
 /// Lengths of the reference solutions, by level: (source, moves).
-pub fn references(root: &Path) -> HashMap<String, Vec<(&'static str, u64)>> {
+pub fn references(corpus: &Corpus) -> HashMap<String, Vec<(&'static str, u64)>> {
     let mut out: HashMap<String, Vec<(&'static str, u64)>> = HashMap::new();
     for &(source, dir) in REFERENCES {
-        for name in crate::level_names(root) {
-            let path = solution_path(root, dir, &name);
+        for name in corpus.level_names() {
+            let path = solution_path(corpus, dir, &name);
             if !path.is_file() {
                 continue;
             }
-            match crate::load_level(root, &name).and_then(|lv| read_solution(&lv, &path)) {
+            match corpus.load(&name).and_then(|lv| read_solution(&lv, &path)) {
                 Ok(m) => out.entry(name).or_default().push((source, m.len() as u64)),
                 Err(e) => eprintln!("warning: {}: {e}", path.display()),
             }
@@ -146,11 +147,11 @@ fn refresh(rows: &mut BTreeMap<String, Row>, refs: &HashMap<String, Vec<(&'stati
 }
 
 /// Fills every derived column, `no` included.
-fn prepare(root: &Path, rows: &mut BTreeMap<String, Row>) {
-    refresh(rows, &references(root));
-    for (name, number) in crate::level_index(root) {
-        if let (Some(row), Some(n)) = (rows.get_mut(&name), number) {
-            row.no = level_label(n).1;
+fn prepare(corpus: &Corpus, rows: &mut BTreeMap<String, Row>) {
+    refresh(rows, &references(corpus));
+    for e in corpus.index() {
+        if let Some(row) = rows.get_mut(&e.scene) {
+            row.no = e.label.clone();
         }
     }
 }
@@ -174,34 +175,20 @@ fn secs(s: f64) -> String {
     format!("{s:.2}")
 }
 
-/// What the game calls a level, for file names and for people: ("20", "20"),
-/// ("star1", "★1") for number 57, ("final", "Final") for 52 (docs/005).
-pub fn level_label(number: i32) -> (String, String) {
-    match number {
-        52 => ("final".into(), "Final".into()),
-        57..=62 => (format!("star{}", number - 56), format!("★{}", number - 56)),
-        n => (format!("{n:02}"), n.to_string()),
-    }
-}
-
-fn number_of(root: &Path, level: &str) -> Option<i32> {
-    crate::level_index(root).into_iter().find(|e| e.0 == level).and_then(|e| e.1)
-}
-
-/// File of a level's solution, e.g. `solutions/20_Food06_hard_double.txt`. `dir` is
+/// File of a level's solution, e.g. `solutions/snakebird/20_Food06_hard_double.txt`. `dir` is
 /// empty for ours, else a folder of [`REFERENCES`].
-pub fn solution_path(root: &Path, dir: &str, level: &str) -> PathBuf {
-    let file = match number_of(root, level) {
-        Some(n) => format!("{}_{level}.txt", level_label(n).0),
+pub fn solution_path(corpus: &Corpus, dir: &str, level: &str) -> PathBuf {
+    let file = match corpus.entry(level) {
+        Some(e) => format!("{}_{level}.txt", e.prefix),
         None => format!("{level}.txt"),
     };
-    root.join("solutions").join(dir).join(file)
+    corpus.dir("solutions").join(dir).join(file)
 }
 
 /// Text of a solution file: `Level: 20 (50)` and the arrows, as in the Breadbox
 /// archive, then a comment with the scene name and how the solution was found.
-pub fn solution_text(root: &Path, lv: &Level, sol: &[moves::Move], note: &str) -> String {
-    let label = number_of(root, &lv.name).map_or(lv.name.clone(), |n| level_label(n).1);
+pub fn solution_text(corpus: &Corpus, lv: &Level, sol: &[moves::Move], note: &str) -> String {
+    let label = corpus.entry(&lv.name).map_or(&lv.name, |e| &e.label);
     format!("Level: {label} ({0})\n{1}\n\n# {2}: {0} moves, {note}\n", sol.len(), moves::format_arrows(lv, sol), lv.name)
 }
 
@@ -214,10 +201,10 @@ pub fn read_solution(lv: &Level, path: &Path) -> Result<Vec<moves::Move>, String
 
 /// Length of the shortest saved solution of a level, ours or a reference, that
 /// replays to a win.
-pub fn known_length(root: &Path, lv: &Level) -> Option<u32> {
+pub fn known_length(corpus: &Corpus, lv: &Level) -> Option<u32> {
     let dirs = std::iter::once("").chain(REFERENCES.iter().map(|r| r.1));
     dirs.filter_map(|dir| {
-        let moves = read_solution(lv, &solution_path(root, dir, &lv.name)).ok()?;
+        let moves = read_solution(lv, &solution_path(corpus, dir, &lv.name)).ok()?;
         moves::replay(lv, &moves).ok().filter(|r| r.won).map(|_| moves.len() as u32)
     })
     .min()
@@ -251,15 +238,15 @@ pub fn bfs_bound(res: &SearchResult) -> Option<u64> {
 
 /// Merge one search result into the record and write the solution files.
 /// Returns a one-line summary of what changed.
-pub fn record(root: &Path, lv: &Level, res: &SearchResult) -> Result<String, String> {
-    let mut rows = read(root);
+pub fn record(corpus: &Corpus, lv: &Level, res: &SearchResult) -> Result<String, String> {
+    let mut rows = read(corpus);
     let row = rows.entry(lv.name.clone()).or_insert_with(|| Row { level: lv.name.clone(), ..Default::default() });
     row.world = lv.world.clone();
     row.snakes = lv.snakes.len().to_string();
     row.fruits = lv.fruits.len().to_string();
     row.boxes = lv.boxes.len().to_string();
     row.portals = lv.portals.len().to_string();
-    std::fs::create_dir_all(root.join("solutions")).map_err(|e| e.to_string())?;
+    std::fs::create_dir_all(corpus.dir("solutions")).map_err(|e| e.to_string())?;
     let mut changes = Vec::new();
 
     let old_bound = Row::num(&row.bound);
@@ -281,7 +268,7 @@ pub fn record(root: &Path, lv: &Level, res: &SearchResult) -> Result<String, Str
             } else {
                 format!("shortest known, not proven ({}, {} states)", method(res), res.states)
             };
-            std::fs::write(solution_path(root, "", &lv.name), solution_text(root, lv, sol, &note)).map_err(|e| e.to_string())?;
+            std::fs::write(solution_path(corpus, "", &lv.name), solution_text(corpus, lv, sol, &note)).map_err(|e| e.to_string())?;
             changes.push(format!("our = {len}"));
         }
         if res.proven {
@@ -318,15 +305,15 @@ pub fn record(root: &Path, lv: &Level, res: &SearchResult) -> Result<String, Str
         changes.push("unsolved".into());
     }
     row.recorded = today();
-    write(root, &mut rows)?;
+    write(corpus, &mut rows)?;
     Ok(if changes.is_empty() { "no change".into() } else { changes.join(", ") })
 }
 
 /// Writes results.csv and its views, results.md and results.xlsx, after
 /// refreshing the derived columns. A workbook open in Excel is only a warning.
-pub fn write(root: &Path, rows: &mut BTreeMap<String, Row>) -> Result<(), String> {
-    prepare(root, rows);
-    let order = crate::level_names(root);
+pub fn write(corpus: &Corpus, rows: &mut BTreeMap<String, Row>) -> Result<(), String> {
+    prepare(corpus, rows);
+    let order = corpus.level_names();
     let mut sorted: Vec<&Row> = order.iter().filter_map(|n| rows.get(n)).collect();
     sorted.extend(rows.values().filter(|r| !order.contains(&r.level)));
     let mut csv = COLUMNS.join(";");
@@ -335,10 +322,10 @@ pub fn write(root: &Path, rows: &mut BTreeMap<String, Row>) -> Result<(), String
         csv.push_str(&r.to_line());
         csv.push('\n');
     }
-    let docs = root.join("docs");
+    let docs = corpus.dir("docs");
     std::fs::create_dir_all(&docs).map_err(|e| e.to_string())?;
     std::fs::write(docs.join("results.csv"), csv).map_err(|e| e.to_string())?;
-    std::fs::write(docs.join("results.md"), markdown(&sorted, order.len())).map_err(|e| e.to_string())?;
+    std::fs::write(docs.join("results.md"), markdown(corpus, &sorted)).map_err(|e| e.to_string())?;
     if let Some(warning) = sheet::try_write(&docs.join("results.xlsx"), &[workbook_table(&sorted)]) {
         eprintln!("warning: {warning}");
     }
@@ -346,10 +333,10 @@ pub fn write(root: &Path, rows: &mut BTreeMap<String, Row>) -> Result<(), String
 }
 
 /// The workbook's bytes for the current record (what `write` saves as results.xlsx).
-pub fn workbook_bytes(root: &Path) -> Vec<u8> {
-    let mut rows = read(root);
-    prepare(root, &mut rows);
-    let order = crate::level_names(root);
+pub fn workbook_bytes(corpus: &Corpus) -> Vec<u8> {
+    let mut rows = read(corpus);
+    prepare(corpus, &mut rows);
+    let order = corpus.level_names();
     let sorted: Vec<&Row> = order.iter().filter_map(|n| rows.get(n)).collect();
     sheet::write(&[workbook_table(&sorted)])
 }
@@ -370,13 +357,13 @@ fn summary(rows: &[&Row], n_levels: usize) -> String {
     )
 }
 
-fn markdown(rows: &[&Row], n_levels: usize) -> String {
+fn markdown(corpus: &Corpus, rows: &[&Row]) -> String {
     let mut s = String::new();
-    s.push_str("# Results\n\nGenerated from `results.csv` by `sbsolve`; do not edit by hand.\n\n");
-    s.push_str(&summary(rows, n_levels));
+    s.push_str(&format!("# Results: {}\n\nGenerated from `results.csv` by `sbsolve`; do not edit by hand.\n\n", corpus.game.title()));
+    s.push_str(&summary(rows, corpus.index().len()));
     s.push_str(
         "\n\n*Best* is the shortest known solution from any source, and *Source* says who holds it \
-         (`ours`, or a reference set under `solutions/`, e.g. `breadbox`: docs/008). *Our* is our \
+         (`ours`, or a reference set in the game's folder of `solutions/`, e.g. `breadbox`: docs/008). *Our* is our \
          shortest, and *Proven* says whether breadth-first search showed that nothing shorter exists. \
          *No.* is the level's number in the game, ★1 to ★6 for the star levels. \
          *Bound* is how far BFS got: no solution is shorter. Moves count snake steps only; \

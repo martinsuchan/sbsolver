@@ -1,0 +1,4 @@
+Level: 41 (21)
+🠊 🠉 🠊 🠉 🠊 🠊 🠉 🠈 🠉 🠈 🠈 🠉 🠊 🠉 🠊 🠊 🠉 🠈 🠈 🠉 🠉
+
+# Box_One_Bird_05: 21 moves, shortest, proven by compact (11074 states)

@@ -1,0 +1,5 @@
+Level: ★4 (37)
+🟥 🠊  🟦 🠊  🟥 🠋  🟨 🠊 🠋  🟩 🠊 🠊  🟦 🠉  🟩 🠊 🠊  🟨 🠊  🟥 🠊 🠊 🠊 🠊  🟨 🠊 🠉 🠈 🠈 🠈  🟦 🠉
+🟩 🠉 🠊  🟦 🠊 🠊 🠊 🠊 🠊 🠊 🠊 🠊 🠊  🟥 🠉  🟦 🠊  🟥 🠉 🠊  🟨 🠉
+
+# Cloud_05: 37 moves, shortest, proven by compact (1170585578 states)

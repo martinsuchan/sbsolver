@@ -1,0 +1,5 @@
+Level: 7 (43)
+🠉 🠈 🠈 🠉 🠈 🠈 🠉 🠉 🠊 🠉 🠉 🠊 🠊 🠋 🠋 🠊 🠉 🠉 🠈 🠉 🠉 🠈 🠈 🠉 🠉 🠊 🠉 🠈 🠈 🠈 🠋 🠊
+🠊 🠊 🠉 🠉 🠉 🠊 🠉 🠉 🠉 🠉 🠈
+
+# Climbing_02: 43 moves, shortest, proven by bfs (1566 states)

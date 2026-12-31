@@ -1,0 +1,4 @@
+Level: 9 (31)
+🠈 🠉 🠈 🠈 🠈 🠉 🠉 🠈 🠈 🠈 🠈 🠈 🠉 🠉 🠊 🠋 🠋 🠈 🠈 🠈 🠈 🠈 🠉 🠉 🠈 🠈 🠉 🠉 🠊 🠊 🠉
+
+# Climbing_01: 31 moves, shortest, proven by compact (259 states)

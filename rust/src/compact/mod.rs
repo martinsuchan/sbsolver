@@ -1,4 +1,4 @@
-//! Breadth-first search for big levels without fruit and portals (docs/013).
+//! Breadth-first search for big levels without portals (docs/013, fruit: docs/016).
 //!
 //! It answers the same question as `search::bfs`, in a fraction of the memory:
 //!
@@ -23,7 +23,7 @@ use crate::moves::Move;
 use crate::physics::{self, Sim, State};
 use crate::search::{Limits, SearchResult, progress_line};
 use board::{Board, Outcome};
-use places::{Goal, Numbering, Places, Pos, sets_of};
+use places::{Distances, Goal, Numbering, Places, Pos};
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering::Relaxed};
 use std::sync::mpsc::{RecvTimeoutError, channel};
 use std::sync::{Arc, Mutex};
@@ -31,6 +31,16 @@ use std::time::{Duration, Instant};
 use table::{Home, Visited, keys_per_line, outside};
 
 pub use places::supports;
+
+const TOO_MANY_PLACES: &str = "too many places for a 64-bit key";
+
+/// Whether [`solve`] can search the level: [`supports`] accepts it, and its states fit
+/// in a 64-bit key. Nine boxes that can go anywhere do not (Box_One_Bird_05b, docs/015).
+pub fn takes(lv: &Level) -> Result<(), String> {
+    supports(lv)?;
+    let places = Places::new(lv, &Sim::new(lv).initial_state()?);
+    Numbering::full(&places, &Distances::none(&places)).map(|_| ()).ok_or(TOO_MANY_PLACES.into())
+}
 
 /// States per piece of a layer, the unit of work for a thread.
 const PIECE: usize = 1 << 13;
@@ -351,9 +361,9 @@ impl Search<'_> {
         let places = self.places;
         let distances = match job.bound {
             Some(_) => places.distances(&job.goal),
-            None => vec![Vec::new(); places.kinds.len()],
+            None => Distances::none(places),
         };
-        let full = Arc::new(Numbering::full(places, &distances).ok_or("the compact search cannot take this level: too many places (--method bfs can)")?);
+        let full = Arc::new(Numbering::full(places, &distances).ok_or_else(|| format!("the compact search cannot take this level: {TOO_MANY_PLACES} (--method bfs can)"))?);
         let no_memory = || "memory limit reached (no room for the first table)".to_string();
 
         // Sizes of the main table: the largest this run may use, divided by GROWTH
@@ -488,7 +498,7 @@ impl Search<'_> {
 
     /// Moves the states into a larger main table, numbering the places that are
     /// common by now.
-    fn grow(&self, visited: &mut Visited, distances: &[Vec<u8>], cap: &mut u64) {
+    fn grow(&self, visited: &mut Visited, distances: &Distances, cap: &mut u64) {
         let old = visited.main.bytes();
         let mut main = old.saturating_mul(GROWTH).min(*cap);
         if let Some(guard) = &self.limits.memory {
@@ -568,7 +578,7 @@ fn size(bytes: u64) -> String {
 /// are, the more keys fit into a line, but states with any other place cost several
 /// times as much in the wide tables. The places are ranked by how many visited
 /// states use them.
-fn choose_common(places: &Places, visited: &Visited, distances: &[Vec<u8>], bytes: u64, threads: usize) -> Arc<Numbering> {
+fn choose_common(places: &Places, visited: &Visited, distances: &Distances, bytes: u64, threads: usize) -> Arc<Numbering> {
     // A sample of some ten million states is plenty.
     let every = (visited.len() >> 24).max(1) as usize;
     let counts = visited.for_each(every, threads, |local: &mut (Vec<Vec<u64>>, u64), numbering, key| {
@@ -593,12 +603,9 @@ fn choose_common(places: &Places, visited: &Visited, distances: &[Vec<u8>], byte
     let mut least = 0u64;
     while least <= most {
         // Keep places used at least `least` times.
-        let (mut space, mut dropped) = (1.0, 0);
-        for (v, k) in used.iter().zip(&places.kinds) {
-            let n = v.partition_point(|&(n, _)| n >= least);
-            space *= sets_of(n, k.count);
-            dropped += v[n..].iter().map(|x| x.0).sum::<u64>();
-        }
+        let kept: Vec<usize> = used.iter().map(|v| v.partition_point(|&(n, _)| n >= least)).collect();
+        let dropped = used.iter().zip(&kept).map(|(v, &n)| v[n..].iter().map(|x| x.0).sum::<u64>()).sum::<u64>();
+        let space = places.space(&kept);
         if space < visited.full.space as f64 * 1.5 {
             // Deeper states use the rare places more often than those seen so far.
             let outside = (4.0 * dropped as f64 / states as f64).min(1.0);
@@ -685,7 +692,7 @@ impl Worker<'_> {
                             Some(ids) => (&visited.common, ids),
                             None => (&visited.full, visited.full.ids(places, &board.next).unwrap_or_else(|| outside())),
                         };
-                        if job.bound.is_some_and(|b| numbering.moves_left(&ids).is_none_or(|left| depth + 1 + left > b)) {
+                        if job.bound.is_some_and(|b| numbering.moves_left(board.next.phase, &ids).is_none_or(|left| depth + 1 + left > b)) {
                             continue;
                         }
                         if let Some(t) = &target {
@@ -696,7 +703,7 @@ impl Worker<'_> {
                             }
                             continue;
                         }
-                        let key = numbering.key(&ids);
+                        let key = numbering.key(board.next.phase, &ids);
                         let home = if Arc::ptr_eq(numbering, &visited.common) {
                             let home = visited.main.home(key);
                             visited.main.prefetch(home);

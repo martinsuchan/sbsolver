@@ -1,0 +1,4 @@
+Level: 67 (21)
+🟨 🠉 🠈  🟩 🠋 🠋 🠈  🟨 🠈 🠈  🟩 🠉 🠉 🠊  🟦 🠊  🟩 🠋  🟨 🠈 🠈 🠈 🠈  🟦 🠊 🠊 🠊 🠊 🠉
+
+# Desert_04: 21 moves, shortest, proven by compact (944497 states)

@@ -1,0 +1,5 @@
+Level: 54 (22)
+🟨 🠈 🠈  🟩 🠈  🟨 🠉  🟩 🠉 🠈  🟨 🠈  🟩 🠈 🠈 🠉  🟨 🠈  🟩 🠉  🟨 🠈  🟩 🠉  🟨 🠈  🟩 🠈  🟨 🠉  🟩 🠉
+🟨 🠊  🟩 🠈 🠈 🠋
+
+# Spikes_Two_Birds_02: 22 moves, shortest, proven by compact (25560 states)

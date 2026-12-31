@@ -1,0 +1,4 @@
+Level: 34 (20)
+🠊 🠉 🠊 🠋 🠈 🠈 🠈 🠈 🠈 🠉 🠉 🠈 🠉 🠈 🠈 🠉 🠉 🠊 🠉 🠊
+
+# Teleporter_03: 20 moves, shortest, proven by bfs (157 states)

@@ -1,13 +1,13 @@
 //! `sbsolve`: command-line front end. Run without arguments for help.
 
 use sbsolve::compact;
+use sbsolve::corpus::{self, Corpus, Game};
 use sbsolve::level::Level;
 use sbsolve::moves;
 use sbsolve::physics::{Sim, render};
 use sbsolve::results;
 use sbsolve::memory::{self, MemoryGuard};
 use sbsolve::search::{self, Limits, SearchResult};
-use std::path::Path;
 use std::sync::Arc;
 use std::process::ExitCode;
 
@@ -19,19 +19,25 @@ sbsolve <command> [options]
   play <level> <moves>         replay moves and print every state
   verify <level|all> [--moves <m>]
                                replay a move string, or the saved solutions
-                               (solutions/, solutions/breadbox/), and check they win
+                               (solutions/<game>/, also breadbox/), and check they win
   solve <level> [options]      search one level (see below)
   solve --all [options]        every level, one after another (also: solve all)
   solve --levels-list a,b,c [options]
-  results                      regenerate docs/results.md from docs/results.csv
+  results                      regenerate results.md and .xlsx from results.csv
 
-Levels are named by scene (levels/<name>.json), case-insensitive. Moves: U D L R,
-a digit 1-9 selects the snake. The arrows and coloured squares of the solution
+Two games: snakebird and primer (Snakebird Primer). A level is named by its scene
+(Two_Birds_01) or by what the game calls it (11, star1, final), case-insensitive.
+Put the game in front where both have such a level: primer/11, snakebird/Tutorial.
+  --game snakebird|primer      only this game; without it, --all, info, verify all
+                               and results take every game whose levels are extracted
+
+Moves: U D L R, a digit 1-9 selects the snake. The arrows and coloured squares of the solution
 files work too (see moves.rs).
 
 solve options:
   --method M                 auto     compact = BFS for big levels, 5 to 10 times less
-                                        memory; no fruit, no portals (docs/013)
+                                        memory; no portals, no snake that can
+                                        grow past 8 cells (docs/013, docs/016)
                                       bfs     = the reference BFS, takes every level
                                       auto    = compact if it can take the level, else bfs
                                       greedy  = finds a solution fast, proves nothing
@@ -55,7 +61,7 @@ solve options:
   -v                                  bfs, compact: also one line per completed depth
   --no-merge                 merging  bfs: keep interchangeable snakes and identical boxes
                                       apart (docs/010); same answers, more states
-  --no-record                         do not write docs/results.* and solutions/
+  --no-record                         do not write docs/<game>/ and solutions/<game>/
   (old names still accepted: --max-states, --max-seconds; --record is the default)
 
 Progress line: elapsed, depth and position in the layer (BFS) or expanded and open
@@ -81,43 +87,74 @@ fn flag(args: &[String], name: &str) -> bool {
     args.iter().any(|a| a == name)
 }
 
-fn levels_arg(root: &Path, which: &str) -> Vec<String> {
-    if which.eq_ignore_ascii_case("all") { sbsolve::level_names(root) } else { vec![which.to_string()] }
+/// The games a command is about: the one of `--game`, else every game whose levels
+/// have been extracted.
+fn corpora(args: &[String]) -> Result<Vec<Corpus>, String> {
+    let root = sbsolve::repo_root();
+    if let Some(key) = opt(args, "--game") {
+        let game = Game::from_key(key).ok_or_else(|| format!("unknown game {key}: snakebird or primer"))?;
+        let corpus = Corpus::open(&root, game)?;
+        corpus.require_levels()?;
+        return Ok(vec![corpus]);
+    }
+    let all = Game::ALL.into_iter().map(|g| Corpus::open(&root, g)).collect::<Result<Vec<_>, _>>()?;
+    if !all.iter().any(Corpus::has_levels) {
+        return Err(all.iter().map(|c| c.require_levels().unwrap_err()).collect::<Vec<_>>().join("\n"));
+    }
+    Ok(all)
+}
+
+/// Every level of the games, as (game's position in `corpora`, scene).
+fn all_levels(corpora: &[Corpus]) -> Vec<(usize, String)> {
+    corpora.iter().enumerate().flat_map(|(i, c)| c.level_names().into_iter().map(move |n| (i, n))).collect()
+}
+
+fn one_level<'a>(corpora: &'a [Corpus], name: Option<&String>, usage: &str) -> Result<(&'a Corpus, Level), String> {
+    let (i, scene) = corpus::resolve(corpora, name.ok_or(usage)?)?;
+    Ok((&corpora[i], corpora[i].load(&scene)?))
 }
 
 fn run(args: &[String]) -> Result<bool, String> {
-    let root = sbsolve::repo_root();
     let Some(cmd) = args.first() else {
         println!("{HELP}");
         return Ok(true);
     };
-    if matches!(cmd.as_str(), "info" | "show" | "play" | "verify" | "solve" | "results") {
-        sbsolve::require_levels(&root)?;
+    if matches!(cmd.as_str(), "help" | "--help" | "-h") {
+        println!("{HELP}");
+        return Ok(true);
     }
+    if !matches!(cmd.as_str(), "info" | "show" | "play" | "verify" | "solve" | "results") {
+        return Err(format!("unknown command {cmd}\n\n{HELP}"));
+    }
+    let games = corpora(args)?;
     match cmd.as_str() {
         "info" => {
-            for name in sbsolve::level_names(&root) {
-                let lv = sbsolve::load_level(&root, &name)?;
-                let lens: Vec<String> = lv.snakes.iter().map(|s| s.body.len().to_string()).collect();
-                println!(
-                    "{:26} {:14} snakes {} (len {}) fruit {:2} boxes {} portals {} deathY {}{}",
-                    lv.name,
-                    lv.world,
-                    lv.snakes.len(),
-                    lens.join(","),
-                    lv.fruits.len(),
-                    lv.boxes.len(),
-                    lv.portals.len(),
-                    lv.death_y,
-                    if lv.unsupported.is_empty() { String::new() } else { format!(" UNSUPPORTED {:?}", lv.unsupported) }
-                );
+            for c in games.iter().filter(|c| c.has_levels()) {
+                println!("{} ({} levels)", c.game.title(), c.index().len());
+                for e in c.index() {
+                    let lv = c.load(&e.scene)?;
+                    let lens: Vec<String> = lv.snakes.iter().map(|s| s.body.len().to_string()).collect();
+                    println!(
+                        "{:>5} {:26} {:14} snakes {} (len {}) fruit {:2} boxes {} portals {} deathY {}{}",
+                        e.label,
+                        lv.name,
+                        lv.world,
+                        lv.snakes.len(),
+                        lens.join(","),
+                        lv.fruits.len(),
+                        lv.boxes.len(),
+                        lv.portals.len(),
+                        lv.death_y,
+                        if lv.unsupported.is_empty() { String::new() } else { format!(" UNSUPPORTED {:?}", lv.unsupported) }
+                    );
+                }
             }
             Ok(true)
         }
         "show" => {
-            let lv = sbsolve::load_level(&root, args.get(1).ok_or("show <level>")?)?;
+            let (c, lv) = one_level(&games, args.get(1), "show <level>")?;
             let st = Sim::new(&lv).initial_state()?;
-            println!("{} ({}), deathY {}", lv.name, lv.world, lv.death_y);
+            println!("{} {} ({}), deathY {}", c.game.title(), lv.name, lv.world, lv.death_y);
             for (i, s) in lv.snakes.iter().enumerate() {
                 println!("  snake {} = {} ({}), length {}", i + 1, s.name, ["red", "green", "blue", "yellow", "purple"][lv.colour(i)], s.body.len());
             }
@@ -125,7 +162,7 @@ fn run(args: &[String]) -> Result<bool, String> {
             Ok(true)
         }
         "play" => {
-            let lv = sbsolve::load_level(&root, args.get(1).ok_or("play <level> <moves>")?)?;
+            let (_, lv) = one_level(&games, args.get(1), "play <level> <moves>")?;
             let mv = moves::parse_for(&lv, args.get(2).ok_or("play <level> <moves>")?)?;
             let mut sim = Sim::new(&lv);
             let mut st = sim.initial_state()?;
@@ -155,13 +192,16 @@ fn run(args: &[String]) -> Result<bool, String> {
             let which = args.get(1).ok_or("verify <level|all> [--moves <m>]")?;
             let mut ok = true;
             if let Some(m) = opt(args, "--moves") {
-                let lv = sbsolve::load_level(&root, which)?;
+                let (_, lv) = one_level(&games, Some(which), "")?;
                 ok &= verify_one(&lv, moves::parse_for(&lv, m), "--moves");
             } else {
-                for name in levels_arg(&root, which) {
-                    let lv = sbsolve::load_level(&root, &name)?;
+                let all = which.eq_ignore_ascii_case("all");
+                let levels = if all { all_levels(&games) } else { vec![corpus::resolve(&games, which)?] };
+                for (i, name) in levels {
+                    let c = &games[i];
+                    let lv = c.load(&name)?;
                     for (label, dir) in [("best", ""), ("breadbox", "breadbox")] {
-                        let path = results::solution_path(&root, dir, &lv.name);
+                        let path = results::solution_path(c, dir, &lv.name);
                         if path.exists() {
                             ok &= verify_one(&lv, results::read_solution(&lv, &path), label);
                         }
@@ -170,18 +210,16 @@ fn run(args: &[String]) -> Result<bool, String> {
             }
             Ok(ok)
         }
-        "solve" => solve(&root, &args[1..]),
+        "solve" => solve(&games, &args[1..]),
         "results" => {
-            let mut rows = results::read(&root);
-            results::write(&root, &mut rows)?;
-            println!("wrote docs/results.md ({} rows)", rows.len());
+            for c in games.iter().filter(|c| c.has_levels()) {
+                let mut rows = results::read(c);
+                results::write(c, &mut rows)?;
+                println!("wrote docs/{}/results.md ({} rows)", c.game.key(), rows.len());
+            }
             Ok(true)
         }
-        "help" | "--help" | "-h" => {
-            println!("{HELP}");
-            Ok(true)
-        }
-        other => Err(format!("unknown command {other}\n\n{HELP}")),
+        _ => unreachable!("checked above"),
     }
 }
 
@@ -194,17 +232,18 @@ fn number<T: std::str::FromStr>(args: &[String], names: &[&str]) -> Result<Optio
     Ok(None)
 }
 
-fn solve(root: &Path, args: &[String]) -> Result<bool, String> {
+fn solve(games: &[Corpus], args: &[String]) -> Result<bool, String> {
     let which = args.first().ok_or("solve <level> | --all | --levels-list a,b,c")?;
     let (names, batch) = if which == "--all" || which.eq_ignore_ascii_case("all") {
-        (sbsolve::level_names(root), true)
+        (all_levels(games), true)
     } else if which == "--levels-list" {
         let list = args.get(1).ok_or("--levels-list a,b,c")?;
-        (list.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect(), true)
+        let names = list.split(',').map(str::trim).filter(|s| !s.is_empty());
+        (names.map(|n| corpus::resolve(games, n)).collect::<Result<Vec<_>, _>>()?, true)
     } else if which.starts_with("--") {
         return Err("solve <level> | --all | --levels-list a,b,c".into());
     } else {
-        (vec![which.clone()], false)
+        (vec![corpus::resolve(games, which)?], false)
     };
     let method = opt(args, "--method").unwrap_or("auto");
     let methods: Vec<&str> = match method {
@@ -243,13 +282,14 @@ fn solve(root: &Path, args: &[String]) -> Result<bool, String> {
         limits.threads,
         if record { "" } else { "; not recorded" }
     );
-    let width = names.iter().map(|n| n.len()).max().unwrap_or(0);
-    for name in &names {
-        let lv = sbsolve::load_level(root, name)?;
+    let width = names.iter().map(|n| n.1.len()).max().unwrap_or(0);
+    for (i, name) in &names {
+        let corpus = &games[*i];
+        let lv = corpus.load(name)?;
         limits.progress_prefix = if batch { format!("{:width$}", lv.name) } else { String::new() };
-        limits.bound = bound.unwrap_or_else(|| results::known_length(root, &lv));
+        limits.bound = bound.unwrap_or_else(|| results::known_length(corpus, &lv));
         for m in &methods {
-            let can = compact::supports(&lv);
+            let can = compact::takes(&lv);
             let res = match (*m, &can) {
                 ("greedy", _) => search::greedy(&lv, &limits)?,
                 ("auto", Ok(())) if limits.merge => compact::solve(&lv, &limits)?,
@@ -262,7 +302,7 @@ fn solve(root: &Path, args: &[String]) -> Result<bool, String> {
             };
             report(&lv, &res);
             if record {
-                println!("    recorded: {}", results::record(root, &lv, &res)?);
+                println!("    recorded: {}", results::record(corpus, &lv, &res)?);
             }
         }
     }

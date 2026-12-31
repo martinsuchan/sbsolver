@@ -1,0 +1,4 @@
+Level: 48 (32)
+🠉 🠊 🠊 🠉 🠉 🠈 🠉 🠊 🠊 🠉 🠉 🠈 🠈 🠈 🠈 🠈 🠈 🠈 🠉 🠈 🠈 🠉 🠉 🠊 🠉 🠉 🠊 🠉 🠊 🠊 🠉 🠊
+
+# Climbing_03: 32 moves, shortest, proven by compact (357 states)

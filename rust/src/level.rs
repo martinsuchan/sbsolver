@@ -298,13 +298,15 @@ impl RawLevel {
 }
 
 impl Level {
-    /// A snake's colour in the game: 0 red (Snake01), 1 green (Snake02), 2 blue
-    /// (Snake03); docs/014. Snakes with other names count on by position.
+    /// A snake's colour in the games: 0 red (Snake01), 1 green (Snake02), 2 blue
+    /// (Snake03), 3 yellow (Snake05, only in Primer); docs/014, docs/015. Snakes with
+    /// other names count on by position.
     pub fn colour(&self, snake: usize) -> usize {
         match self.snakes[snake].name.as_str() {
             "Snake01" => 0,
             "Snake02" => 1,
             "Snake03" => 2,
+            "Snake05" => 3,
             _ => snake % 5,
         }
     }

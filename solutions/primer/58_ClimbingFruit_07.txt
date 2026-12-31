@@ -1,0 +1,5 @@
+Level: 58 (41)
+🠈 🠉 🠊 🠊 🠋 🠈 🠈 🠉 🠉 🠊 🠊 🠉 🠉 🠈 🠈 🠈 🠈 🠉 🠉 🠊 🠊 🠋 🠋 🠋 🠊 🠊 🠉 🠉 🠈 🠈 🠉 🠉
+🠈 🠈 🠉 🠉 🠊 🠉 🠊 🠊 🠊
+
+# ClimbingFruit_07: 41 moves, shortest, proven by bfs (457 states)

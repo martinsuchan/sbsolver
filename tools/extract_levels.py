@@ -1,86 +1,37 @@
-"""Extract Snakebird level geometry from the installed Unity 4.6 game data.
+"""Extract the levels and the level map of Snakebird or Snakebird Primer from the installed game.
 
-Usage:  python -I tools/extract_levels.py [<Snakebird_Data dir> [<out dir>]]
+Usage:  python -I tools/extract_levels.py snakebird|primer [--data <..._Data dir>] [--out <dir>]
 
-Needs an installed copy of the game. Defaults: Steam's default install folder, and
-levels/ in this repository. The output is the game's content: do not publish it.
-Needs UnityPy (pip install --no-deps UnityPy; then lz4 brotli Pillow attrs tpk_ar).
-Writes <out>/<SceneName>.json and <out>/index.json, prints an ASCII map per level.
+Needs an installed copy of the game (Steam's default folder, or --data). The output is the
+game's content: do not publish it. Default output: levels/<game>/ in this repository, which
+git ignores. Writes there
+- <Scene>.json per level, and prints an ASCII map of each,
+- index.json: the levels in game order with their labels,
+- map.json: the level map (docs/005). Completing a level unlocks the four neighbours of its
+  node, unless a neighbour is a "special unlock" node; the final level unlocks once every
+  level in `final.requires` is done (LevelNode.DoUnlocks, LevelGrid.Start).
 
-Facts used (from the decompiled Assembly-CSharp.dll):
-- file `levelN` holds build scene N+1 (BuildSettings in mainData; mainData is scene 0)
+Facts used (from the decompiled Assembly-CSharp.dll; the same in both games, docs/015):
 - every grid object is a direct child of the GameObject with GridLogic; its cell is
   round(transform.localPosition), its cells are cell + IOccupier.m_Shape
 - a Snake's body is its child transforms; the child at (0,0) is the head and the rest are
   chained by adjacency (Snake.Setup)
-- MonoBehaviour fields are serialized without type trees, in declaration order
 """
-import json, os, struct, sys
+import json, os, sys
 
-# Steam's default install folder; pass another one as the first argument.
-DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Snakebird\Snakebird_Data"
-GAME = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_GAME
-if not os.path.isfile(os.path.join(GAME, "mainData")):
-    sys.exit(f"No Snakebird game data in {GAME}\n"
-             "Install Snakebird from Steam, or pass the path of its Snakebird_Data folder.")
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), "..", "levels")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I leaves it out
+import unity_data
 
-import UnityPy
-
-os.makedirs(OUT, exist_ok=True)
+# Components that are only looks or bookkeeping. Anything else on a grid object is reported.
+COSMETIC = {"PrefabSource", "TransformSaver", "PointOfInterest", "DebugObject", "BoxLogic", "Goal2UV", None}
+OCCUPIERS = ("StaticOccupier", "DynamicOccupier", "StaticTransparentOccupier", "Spike")
+KNOWN = set(OCCUPIERS) | {"Snake", "Food", "WormGoal", "Portal"} | COSMETIC
 
 
-def read_lvlmapping(path):
-    d = open(path, "rb").read()
-    p, out = 4, []
-    while p < len(d):
-        n = d[p]; p += 1
-        out.append(d[p:p + n].decode()); p += n
-    return dict(zip(out[0::2], out[1::2]))
-
-
-def scene_names():
-    env = UnityPy.load(os.path.join(GAME, "mainData"))
-    for o in env.objects:
-        if o.type.name == "BuildSettings":
-            return [os.path.splitext(os.path.basename(s))[0] for s in o.read().levels]
-
-
-def level_numbers(scenes):
-    """In-game level numbers: LevelNode.m_Level / m_Number in the LevelSelector scene."""
-    fname = f"level{scenes.index('LevelSelector') - 1}"
-    env = UnityPy.load(os.path.join(GAME, fname))
-    out = {}
-    for o in env.objects:
-        if o.type.name != "MonoBehaviour":
-            continue
-        try:
-            if o.read(check_read=False).m_Script.read().m_ClassName != "LevelNode":
-                continue
-        except Exception:
-            continue
-        b = mb_fields(o.get_raw_data())
-        n = struct.unpack_from("<i", b, 0)[0]
-        name = b[4:4 + n].decode()
-        out[name] = struct.unpack_from("<i", b, (4 + n + 3) & ~3)[0]
-    return out
-
-
-def mb_fields(raw):
-    """Bytes after the MonoBehaviour header (GO PPtr, enabled, script PPtr, name)."""
-    p = 8 + 4 + 8
-    n = struct.unpack_from("<i", raw, p)[0]
-    p = (p + 4 + n + 3) & ~3
-    return raw[p:]
-
-
-def parse_occupier(raw):
-    b = mb_fields(raw)
-    pushable = b[0] != 0
-    n = struct.unpack_from("<i", b, 4)[0]
-    shape = [list(struct.unpack_from("<ii", b, 8 + 8 * i)) for i in range(n)]
-    rigid = b[8 + 8 * n] != 0
-    return pushable, shape, rigid
+def parse_occupier(f):
+    pushable = f.flag()
+    shape = [[f.i32(), f.i32()] for _ in range(f.i32())]
+    return pushable, shape
 
 
 def rnd(v):
@@ -101,47 +52,32 @@ def snake_body(parts):
     return lst
 
 
-def extract(fname, scene):
-    env = UnityPy.load(os.path.join(GAME, fname))
-    by_pid = {o.path_id: o for o in env.objects}
-    tr_of_go, comps_of_go = {}, {}
-    for o in env.objects:
-        if o.type.name == "Transform":
-            t = o.read()
-            tr_of_go[t.m_GameObject.path_id] = t
-        elif o.type.name == "MonoBehaviour":
-            d = o.read(check_read=False)
-            try:
-                cls = d.m_Script.read().m_ClassName
-            except Exception:
-                cls = None
-            comps_of_go.setdefault(d.m_GameObject.path_id, []).append((cls, o))
-    grid_go = next((g for g, cs in comps_of_go.items() if any(c == "GridLogic" for c, _ in cs)), None)
-    if grid_go is None:
+def extract(game, fname, name):
+    scene = unity_data.Scene(game, fname)
+    grid = scene.of_class("GridLogic")
+    if not grid:
         return None
-    gl_raw = next(o for c, o in comps_of_go[grid_go] if c == "GridLogic").get_raw_data()
-    # GridLogic fields: m_Width, m_Height, m_DeathY, m_FoodSpawnDelay, m_FoodInitDelay
-    width, height, death_y = struct.unpack_from("<fff", mb_fields(gl_raw), 0)
+    (grid_go, f), = grid
+    width, height, death_y = f.f32(), f.f32(), f.f32()  # m_Width, m_Height, m_DeathY
 
     objects, unknown = [], set()
     go_index = {}
-    for ch in tr_of_go[grid_go].m_Children:
+    for ch in scene.transform[grid_go].m_Children:
         t = ch.read()
         gid = t.m_GameObject.path_id
-        name = by_pid[gid].read().m_Name
         x, y = rnd(t.m_LocalPosition.x), rnd(t.m_LocalPosition.y)
-        cs = {c: o for c, o in comps_of_go.get(gid, [])}
-        ob = {"name": name, "x": x, "y": y}
-        occ = next((k for k in ("StaticOccupier", "DynamicOccupier", "StaticTransparentOccupier", "Spike") if k in cs), None)
+        cs = {c: o for c, o in scene.scripts.get(gid, [])}
+        ob = {"name": scene.by_id[gid].read().m_Name, "x": x, "y": y}
+        occ = next((k for k in OCCUPIERS if k in cs), None)
         if occ:
-            pushable, shape, rigid = parse_occupier(cs[occ].get_raw_data())
+            pushable, shape = parse_occupier(scene.fields(cs[occ]))
             ob["occupier"] = {"Spike": "Static"}.get(occ, occ.replace("Occupier", ""))
             ob["pushable"] = pushable
             ob["shape"] = shape
         if "Snake" in cs:
-            parts = [[rnd(c.read().m_LocalPosition.x), rnd(c.read().m_LocalPosition.y)] for c in t.m_Children]
+            parts = [c.read().m_LocalPosition for c in t.m_Children]
             ob["kind"] = "snake"
-            ob["shape"] = snake_body(parts)
+            ob["shape"] = snake_body([[rnd(p.x), rnd(p.y)] for p in parts])
         elif "Food" in cs:
             ob["kind"] = "fruit"
         elif "Spike" in cs:
@@ -150,8 +86,7 @@ def extract(fname, scene):
             ob["kind"] = "goal"
         elif "Portal" in cs:
             ob["kind"] = "portal"
-            b = mb_fields(cs["Portal"].get_raw_data())
-            ob["_endpoint_go"] = struct.unpack_from("<i", b, 4)[0]
+            ob["_endpoint_go"] = scene.fields(cs["Portal"]).ref()  # m_EndPoint
         elif occ == "DynamicOccupier":
             ob["kind"] = "box"
         elif occ == "StaticOccupier":
@@ -160,9 +95,7 @@ def extract(fname, scene):
             ob["kind"] = "transparent"
         else:
             ob["kind"] = "decor"
-        extra = set(cs) - {"StaticOccupier", "DynamicOccupier", "StaticTransparentOccupier", "Spike", "Snake",
-                           "Food", "WormGoal", "Portal", "PrefabSource", "TransformSaver", "PointOfInterest",
-                           "DebugObject", "BoxLogic", "Goal2UV", None}
+        extra = set(cs) - KNOWN
         if extra:
             ob["components"] = sorted(extra)
             unknown |= extra
@@ -171,7 +104,7 @@ def extract(fname, scene):
     for ob in objects:
         if "_endpoint_go" in ob:
             ob["endpoint"] = go_index.get(ob.pop("_endpoint_go"))
-    return {"scene": scene, "file": fname, "width": rnd(width), "height": rnd(height),
+    return {"scene": name, "file": fname, "width": rnd(width), "height": rnd(height),
             "deathY": death_y, "objects": objects, "unknown_components": sorted(unknown)}
 
 
@@ -204,31 +137,41 @@ def ascii_map(lv):
     return ["".join(cells.get((x, y), ".") for x in range(x0, x1 + 1)) for y in range(y1, y0 - 1, -1)]
 
 
-worlds = read_lvlmapping(os.path.join(GAME, "StreamingAssets", "lvlmapping.bin"))
-scenes = scene_names()
-numbers = level_numbers(scenes)
-index = []
-for i in range(1, len(scenes)):
-    fname = f"level{i - 1}"
-    if not os.path.exists(os.path.join(GAME, fname)):
-        continue
-    lv = extract(fname, scenes[i])
-    if lv is None:
-        continue
-    lv["world"] = worlds.get(scenes[i])
-    lv["number"] = numbers.get(scenes[i])
-    lv["ascii"] = ascii_map(lv)
-    with open(os.path.join(OUT, scenes[i] + ".json"), "w") as f:
-        json.dump(lv, f, indent=1)
-    kinds = {}
-    for ob in lv["objects"]:
-        kinds[ob["kind"]] = kinds.get(ob["kind"], 0) + 1
-    index.append({"scene": scenes[i], "number": lv["number"], "file": fname, "world": lv["world"],
-                  "counts": kinds, "unknown_components": lv["unknown_components"]})
-    print(f"== {scenes[i]} ({fname}, {lv['world']}) {lv['width']}x{lv['height']} deathY={lv['deathY']} {kinds}"
-          + (f" UNKNOWN {lv['unknown_components']}" if lv["unknown_components"] else ""))
-    print("\n".join(lv["ascii"]))
-# Game order: by the number on the level map.
-index.sort(key=lambda e: (e["number"] is None, e["number"] or 0))
-with open(os.path.join(OUT, "index.json"), "w") as f:
-    json.dump(index, f, indent=1)
+def main():
+    game, out = unity_data.arguments(__doc__.splitlines()[0], "output folder (default levels/<game>)")
+    out = out or os.path.join(unity_data.ROOT, "levels", game.key)
+    os.makedirs(out, exist_ok=True)
+    sys.stdout.reconfigure(encoding="utf-8")
+    worlds = game.worlds()
+    nodes, final = game.level_map()
+    files = {}
+    for fname, name in game.scenes:
+        files.setdefault(name, fname)
+
+    def write(name, data):
+        with open(os.path.join(out, name + ".json"), "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=1)
+
+    index = []
+    for node in nodes:  # in game order
+        name = node["level"]
+        lv = extract(game, files[name], name)
+        lv["world"] = worlds.get(name)
+        lv["ascii"] = ascii_map(lv)
+        write(name, lv)
+        kinds = {}
+        for ob in lv["objects"]:
+            kinds[ob["kind"]] = kinds.get(ob["kind"], 0) + 1
+        index.append({"scene": name, "number": node["number"], "label": node["label"], "prefix": node["prefix"],
+                      "file": lv["file"], "world": lv["world"], "counts": kinds,
+                      "unknown_components": lv["unknown_components"]})
+        print(f"== {node['label']} {name} ({lv['file']}, {lv['world']}) {lv['width']}x{lv['height']} deathY={lv['deathY']} {kinds}"
+              + (f" UNKNOWN {lv['unknown_components']}" if lv["unknown_components"] else ""))
+        print("\n".join(lv["ascii"]))
+    write("index", index)
+    write("map", {"nodes": nodes, "final": final})
+    print(f"{len(index)} levels of {game.title} written to {out}")
+
+
+if __name__ == "__main__":
+    main()

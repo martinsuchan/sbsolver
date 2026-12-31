@@ -1,0 +1,4 @@
+Level: ★5 (20)
+🟥 🠊 🠉 🠉 🠊 🠊  🟩 🠈  🟥 🠉 🠉 🠉 🠉 🠊 🠊  🟩 🠉 🠊 🠊 🠊 🠊  🟥 🠉 🠊 🠊
+
+# Cloud_02: 20 moves, shortest, proven by bfs (15106 states)

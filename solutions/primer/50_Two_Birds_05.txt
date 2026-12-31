@@ -1,0 +1,4 @@
+Level: 50 (16)
+🟥 🠊 🠊 🠊 🠉 🠈 🠋 🠋  🟦 🠈 🠉 🠈 🠈 🠈 🠈 🠉 🠉 🠈
+
+# Two_Birds_05: 16 moves, shortest, proven by bfs (8452 states)

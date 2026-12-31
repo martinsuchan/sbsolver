@@ -1,0 +1,4 @@
+Level: 20 (31)
+🠉 🠈 🠈 🠉 🠈 🠈 🠈 🠉 🠊 🠊 🠊 🠋 🠊 🠊 🠉 🠉 🠊 🠊 🠊 🠉 🠈 🠉 🠉 🠈 🠈 🠈 🠈 🠉 🠉 🠉 🠊
+
+# Spikes_02: 31 moves, shortest, proven by bfs (684 states)

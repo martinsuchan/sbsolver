@@ -1,0 +1,4 @@
+Level: 23 (15)
+🠊 🠊 🠊 🠊 🠉 🠉 🠈 🠋 🠋 🠋 🠈 🠈 🠉 🠈 🠉
+
+# Spikes_06b: 15 moves, shortest, proven by compact (129 states)

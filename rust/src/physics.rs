@@ -18,7 +18,7 @@ pub const NO_OBJ: u8 = 0xFF;
 pub const MAX_SNAKES: usize = 4;
 /// Longest snake, including every fruit it could eat.
 pub const MAX_LEN: usize = 32;
-pub const MAX_BOXES: usize = 8;
+pub const MAX_BOXES: usize = 12;
 pub const MAX_PORTALS: usize = 4;
 pub const MAX_OBJECTS: usize = MAX_SNAKES + MAX_BOXES;
 

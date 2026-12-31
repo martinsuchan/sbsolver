@@ -1,0 +1,5 @@
+Level: 6 (35)
+🠊 🠊 🠉 🠊 🠉 🠊 🠉 🠉 🠉 🠈 🠈 🠋 🠋 🠈 🠉 🠉 🠉 🠈 🠈 🠈 🠋 🠋 🠋 🠈 🠈 🠈 🠋 🠋 🠊 🠊 🠊 🠋
+🠊 🠉 🠉
+
+# Beginning_09: 35 moves, shortest, proven by bfs (1442649 states)

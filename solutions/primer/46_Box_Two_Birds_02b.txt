@@ -1,0 +1,5 @@
+Level: 46 (40)
+🟩 🠊  🟦 🠋 🠊 🠊 🠊 🠉  🟩 🠉  🟦 🠊  🟩 🠈 🠉 🠊  🟦 🠊 🠋 🠈 🠉 🠈 🠉  🟩 🠉 🠊 🠉  🟦 🠊
+🟩 🠊 🠉 🠈 🠉  🟦 🠊 🠊 🠊 🠋 🠈  🟩 🠊  🟦 🠉  🟩 🠊  🟦 🠊  🟩 🠊 🠉  🟦 🠉  🟩 🠊 🠉 🠊
+
+# Box_Two_Birds_02b: 40 moves, shortest, proven by compact (21405 states)

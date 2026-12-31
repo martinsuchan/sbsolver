@@ -1,6 +1,6 @@
 # Solver log
 
-Running record of the Snakebird solver work, one file per notable milestone,
+Running record of the work on the solver for Snakebird and Snakebird Primer, one file per notable milestone,
 following the convention of the Fish Fillets solver (`c:\git\ffwg\solver\docs`).
 
 ## Convention
@@ -14,6 +14,9 @@ search algorithm, a state encoding, a performance rework), not for every small
 edit. Keep entries short: what changed, why, what is still open.
 
 ## Other files here
+
+Per game, in `snakebird/` and `primer/` (entries 001 to 014 still give the paths from before
+docs/015, without the game):
 
 - `results.csv`: one row per level; written by `sbsolve solve` (unless `--no-record`).
 - `results.md`, `results.xlsx`: the same as a table and a workbook, generated from the CSV on every
@@ -37,3 +40,5 @@ edit. Keep entries short: what changed, why, what is still open.
 - [012](012-2026-12-18-performance-analysis-and-prototype.md): where time and memory go, what carries over from Fish Fillets, and a prototype at 3.5 bytes per state; levels 57 (75 moves) and 62 (84) solved with it
 - [013](013-2026-12-18-compact-search.md): the prototype becomes `--method compact`, the old BFS stays as the reference; 57 proven at 75 and 62 at 84, so all 53 levels are proven
 - [014](014-2026-12-20-readable-solution-files.md): solution files named by the number in the game and written as arrows and coloured squares, like Raiter's archive; snake colours
+- [015](015-2026-12-24-snakebird-primer.md): Snakebird Primer has the same rules; one solver and a folder per game; 75 of 76 levels proven, 69 open
+- [016](016-2026-12-25-fruit-in-the-compact-search.md): the compact search takes fruit and growing snakes; level 69 of Primer proven at 48, so all 76 levels are proven

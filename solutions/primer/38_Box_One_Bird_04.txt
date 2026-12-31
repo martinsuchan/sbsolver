@@ -1,0 +1,5 @@
+Level: 38 (46)
+🠈 🠉 🠈 🠈 🠉 🠉 🠈 🠈 🠈 🠈 🠈 🠈 🠋 🠊 🠊 🠉 🠉 🠊 🠊 🠊 🠊 🠊 🠊 🠋 🠋 🠈 🠉 🠈 🠈 🠈 🠉 🠈
+🠋 🠈 🠈 🠈 🠉 🠉 🠊 🠊 🠉 🠉 🠉 🠈 🠉 🠈
+
+# Box_One_Bird_04: 46 moves, shortest, proven by bfs (4396 states)

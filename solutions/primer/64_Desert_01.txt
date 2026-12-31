@@ -1,0 +1,5 @@
+Level: 64 (50)
+🠊 🠊 🠉 🠊 🠊 🠊 🠊 🠋 🠈 🠉 🠉 🠈 🠈 🠈 🠈 🠋 🠋 🠊 🠊 🠉 🠊 🠊 🠉 🠈 🠈 🠋 🠈 🠈 🠉 🠉 🠊 🠊
+🠉 🠈 🠋 🠈 🠉 🠉 🠉 🠈 🠈 🠉 🠉 🠉 🠊 🠊 🠉 🠉 🠉 🠊
+
+# Desert_01: 50 moves, shortest, proven by bfs (2728 states)

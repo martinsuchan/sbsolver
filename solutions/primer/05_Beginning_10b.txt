@@ -1,0 +1,4 @@
+Level: 5 (10)
+🠊 🠊 🠊 🠉 🠊 🠉 🠈 🠈 🠉 🠈
+
+# Beginning_10b: 10 moves, shortest, proven by bfs (59 states)

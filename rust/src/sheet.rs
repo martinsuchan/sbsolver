@@ -1,4 +1,4 @@
-//! A minimal .xlsx writer for `docs/results.xlsx`, trimmed from the Fish Fillets
+//! A minimal .xlsx writer for `docs/<game>/results.xlsx`, trimmed from the Fish Fillets
 //! solver's `sheet_writer.rs` (c:\git\ffwg\solver, its docs/048): typed cells, a
 //! frozen bold header, an AutoFilter, fitted column widths and green cells. The
 //! same table always gives the same bytes (fixed zip timestamps), so a committed

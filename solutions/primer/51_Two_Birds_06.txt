@@ -1,0 +1,4 @@
+Level: 51 (16)
+🟨 🠊  🟥 🠊  🟨 🠊  🟥 🠊 🠊 🠊 🠉 🠊  🟨 🠊 🠊 🠉 🠊 🠊  🟥 🠉 🠉 🠉
+
+# Two_Birds_06: 16 moves, shortest, proven by compact (4069 states)

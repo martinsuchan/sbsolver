@@ -1,0 +1,5 @@
+Level: 66 (27)
+🟨 🠊 🠋  🟩 🠊 🠉 🠊  🟨 🠊 🠊  🟩 🠉 🠊 🠉 🠊 🠊 🠋  🟨 🠊  🟩 🠊 🠊 🠊 🠊 🠊  🟨 🠊 🠊 🠊  🟩 🠉
+🟨 🠊 🠊 🠉 🠊
+
+# Desert_03: 27 moves, shortest, proven by compact (27705 states)

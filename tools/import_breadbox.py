@@ -6,7 +6,7 @@ square wherever the active snakebird changes. Our solution files use the same fo
 (docs/014), so the text is copied as it is, with a comment that names its source.
 Every solution must replay to a win in our simulator (`sbsolve verify --moves`).
 
-Writes solutions/breadbox/<label>_<Scene>.txt and prints a summary table (docs/008).
+Writes solutions/snakebird/breadbox/<label>_<Scene>.txt and prints a summary table (docs/008).
 
 Usage (download the index page as index.html and the level-*.txt files into one
 folder first, and build sbsolve):
@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EXE = ROOT / "rust" / "target" / "release" / "sbsolve.exe"
-OUT = ROOT / "solutions" / "breadbox"
+OUT = ROOT / "solutions" / "snakebird" / "breadbox"
 URL = "https://www.muppetlabs.com/~breadbox/snakeboard/"
 
 ARROWS = "\U0001F808\U0001F809\U0001F80A\U0001F80B"
@@ -47,13 +47,13 @@ def unproven_files(index_html: str) -> set[str]:
 
 
 def verify(scene: str, moves: str) -> bool:
-    r = subprocess.run([str(EXE), "verify", scene, "--moves", moves], capture_output=True)
+    r = subprocess.run([str(EXE), "verify", scene, "--game", "snakebird", "--moves", moves], capture_output=True)
     return r.returncode == 0
 
 
 def main() -> None:
     src = Path(sys.argv[1])
-    index = json.loads((ROOT / "levels" / "index.json").read_text(encoding="utf-8"))
+    index = json.loads((ROOT / "levels" / "snakebird" / "index.json").read_text(encoding="utf-8"))
     scene_of = {e["number"]: e["scene"] for e in index}
     unproven = unproven_files((src / "index.html").read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)

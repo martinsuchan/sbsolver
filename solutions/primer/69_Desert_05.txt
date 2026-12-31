@@ -1,0 +1,6 @@
+Level: 69 (48)
+🟥 🠉  🟦 🠊 🠉 🠈 🠉  🟨 🠊 🠉 🠈  🟥 🠈  🟨 🠉  🟩 🠊 🠉  🟥 🠉 🠈  🟩 🠊 🠊  🟨 🠈  🟩 🠊 🠊  🟦 🠈
+🟩 🠊 🠊 🠊 🠊 🠋 🠊 🠊 🠊 🠊 🠉 🠉 🠈 🠋 🠈 🠈 🠈 🠉 🠈 🠈 🠈  🟦 🠉 🠈 🠈  🟩 🠈  🟨 🠉
+🟥 🠉 🠊 🠊
+
+# Desert_05: 48 moves, shortest, proven by compact, bound 60 (1251803334 states)

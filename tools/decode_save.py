@@ -1,4 +1,4 @@
-"""Decode the undo history Snakebird keeps in SavesDir/main.sav.
+"""Decode the undo history Snakebird and Snakebird Primer keep in SavesDir/main.sav.
 
 Usage:  python -I tools/decode_save.py <main.sav> [<out.json>]
 

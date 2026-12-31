@@ -84,4 +84,5 @@ level 62 it came to 3.7 bytes per state, where the old BFS needs 31.
 - **Play both new solutions in the game**, then they could be sent to Raiter, whose archive
   marks both levels as not proven minimal (docs/008).
 - Fruit (docs/012 §6). All levels with fruit are solved, so this would only save time.
+  *Done in docs/016, for a level of Primer.*
 - Of several shortest solutions the compact search may return a different one each run.

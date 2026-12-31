@@ -33,4 +33,4 @@ __pycache__/
 # Game data: not ours to publish. Extract it from your own copy of the game
 # (README, "Getting the levels").
 /levels/
-/tests-data/saves/
+/tests-data/*/saves/
